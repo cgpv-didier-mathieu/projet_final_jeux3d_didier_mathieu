@@ -75,6 +75,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "MenuAide",
+                    "type": "Button",
+                    "id": "1ead6645-0129-4d67-ba24-43a49cf96935",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -262,6 +272,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "ClicDroit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9dcdbfc2-93ee-422c-bbb9-a093355ae441",
+                    "path": "<Keyboard>/h",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MenuAide",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

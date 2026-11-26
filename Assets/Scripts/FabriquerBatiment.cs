@@ -23,7 +23,7 @@ public class FabriquerBatiment : MonoBehaviour
     private bool placementValide;
 
     [SerializeField, Tooltip("")]
-    private MenuConstruction menuConstruction;
+    private InterfaceJeu menuConstruction;
 
     private ValidateurPlacement validation;
 
@@ -149,6 +149,7 @@ public class FabriquerBatiment : MonoBehaviour
             Destroy(batimentEnPlacement);
             batimentEnPlacement = null;
             menuConstruction.DeselectionnerBouton();
+            DesabonnerEvenements();
         }
     }
 

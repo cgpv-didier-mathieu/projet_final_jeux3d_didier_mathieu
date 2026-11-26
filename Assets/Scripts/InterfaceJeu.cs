@@ -1,13 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Contrôle les éléments interactifs UI du menu du bas.
 /// </summary>
-public class MenuConstruction : MonoBehaviour
+public class InterfaceJeu : MonoBehaviour
 {
     [SerializeField, Tooltip("Barre du bas principale.")]
     private GameObject panneauPrincipal;
+
+    [SerializeField, Tooltip("")]
+    private GameObject menuAide;
 
     // La barre d'en bas active (ex: service).
     private GameObject panneauActif;
@@ -15,9 +19,19 @@ public class MenuConstruction : MonoBehaviour
     // Le composant Outline d'un bouton de la barre active.
     private Outline outlineActif;
 
+    private bool aideActif;
+
+    private GestionnaireJeu gestionnaireJeu;
+
     private void Start()
     {
+        gestionnaireJeu = GestionnaireJeu.Instance;
+
         panneauPrincipal.SetActive(true);
+        menuAide.SetActive(true);
+        aideActif = true;
+
+        gestionnaireJeu.Controles.actions["MenuAide"].performed += BasculerMenuAide;
     }
 
     /// <summary>
@@ -70,5 +84,11 @@ public class MenuConstruction : MonoBehaviour
             outlineActif.enabled = false;
             outlineActif = null;
         }
+    }
+
+    private void BasculerMenuAide(InputAction.CallbackContext contexte)
+    {
+        aideActif = !aideActif;
+        menuAide.SetActive(aideActif);
     }
 }
