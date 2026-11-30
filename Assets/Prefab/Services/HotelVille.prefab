@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2502673395574271893}
   - component: {fileID: 4983962699389969637}
   - component: {fileID: 9022156449136101101}
+  - component: {fileID: 750329297826655577}
   m_Layer: 6
   m_Name: HotelVille
   m_TagString: Batiment
@@ -28,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 8107832905513117891}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 601.2779, y: 37.16241, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -96,6 +97,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ValidateurPlacement
   materiauInvalide: {fileID: 2100000, guid: 85e7982e28d7d5242a901c971b0565b0, type: 2}
+--- !u!114 &750329297826655577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8107832905513117891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 737110b91d1d1df4cb3b253473a3b92d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Batiment
+  grille: {fileID: 0}
 --- !u!1001 &5144259465857993325
 PrefabInstance:
   m_ObjectHideFlags: 0

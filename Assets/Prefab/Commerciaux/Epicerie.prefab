@@ -73,6 +73,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: bab4f53fb5fc0634ea0c742bf2743d89, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4585969559153778406}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: bab4f53fb5fc0634ea0c742bf2743d89, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5926442009410637486}
   m_SourcePrefab: {fileID: 100100000, guid: bab4f53fb5fc0634ea0c742bf2743d89, type: 3}
 --- !u!1 &8593175269997599728 stripped
 GameObject:
@@ -140,3 +143,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ValidateurPlacement
   materiauInvalide: {fileID: 2100000, guid: 85e7982e28d7d5242a901c971b0565b0, type: 2}
+--- !u!114 &5926442009410637486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8593175269997599728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 737110b91d1d1df4cb3b253473a3b92d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Batiment

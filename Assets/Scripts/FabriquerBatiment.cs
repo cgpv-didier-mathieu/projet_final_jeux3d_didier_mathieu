@@ -25,7 +25,12 @@ public class FabriquerBatiment : MonoBehaviour
     [SerializeField, Tooltip("")]
     private InterfaceJeu menuConstruction;
 
+    [SerializeField]
+    private GrilleConstruction grille;
+
     private ValidateurPlacement validation;
+
+    private Vector2Int casesOccupees;
 
     private void Awake()
     {
@@ -59,6 +64,14 @@ public class FabriquerBatiment : MonoBehaviour
     public void CommencerPlacement()
     {
         batimentEnPlacement = Instantiate(prefabBatiment);
+
+        Batiment batiment = batimentEnPlacement.GetComponent<Batiment>();
+        batiment.AssignerGrille(grille);
+
+        batiment.Initialiser();
+
+        casesOccupees = batiment.ObtenirCasesOccupees();
+
         validation = batimentEnPlacement.GetComponent<ValidateurPlacement>();
 
         InputActionAsset actions = gestionnaireJeu.Controles.actions;
@@ -104,7 +117,7 @@ public class FabriquerBatiment : MonoBehaviour
 
         if (Physics.Raycast(rayon, out RaycastHit infoRaycast, float.MaxValue, LayerMask.GetMask("Map")))
         {
-            batimentEnPlacement.transform.position = infoRaycast.point;
+            batimentEnPlacement.transform.position = grille.ObtenirPositionAlignee(infoRaycast.point, casesOccupees.x, casesOccupees.y);
         }
     }
 
@@ -130,7 +143,7 @@ public class FabriquerBatiment : MonoBehaviour
         if (Physics.Raycast(rayon, out RaycastHit infoRaycast, Mathf.Infinity, LayerMask.GetMask("Map")))
         {
 
-            batimentEnPlacement.transform.position = infoRaycast.point;
+            batimentEnPlacement.transform.position = grille.ObtenirPositionAlignee(infoRaycast.point, casesOccupees.x, casesOccupees.y);
 
             validation.enabled = false;
             batimentEnPlacement = null;
