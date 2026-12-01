@@ -10,8 +10,11 @@ public class InterfaceJeu : MonoBehaviour
     [SerializeField, Tooltip("Barre du bas principale.")]
     private GameObject panneauPrincipal;
 
-    [SerializeField, Tooltip("")]
+    [SerializeField, Tooltip("Section du menu d'aide.")]
     private GameObject menuAide;
+
+    [SerializeField, Tooltip("Grille de construction à afficher.")]
+    private AffichageGrille affichageGrille;
 
     // La barre d'en bas active (ex: service).
     private GameObject panneauActif;
@@ -86,9 +89,29 @@ public class InterfaceJeu : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Active ou désactive l'affichage du menu d'aide.
+    /// </summary>
+    /// <param name="contexte">Le contexte de l'action déclenchée par l'utilisateur.</param>
     private void BasculerMenuAide(InputAction.CallbackContext contexte)
     {
         aideActif = !aideActif;
         menuAide.SetActive(aideActif);
+    }
+
+    /// <summary>
+    /// Affiche la grille de construction.
+    /// </summary>
+    public void AfficherGrille()
+    {
+        affichageGrille.Afficher();
+    }
+
+    /// <summary>
+    /// Masque la grille de construction.
+    /// </summary>
+    public void MasquerGrille()
+    {
+        affichageGrille.Masquer();
     }
 }

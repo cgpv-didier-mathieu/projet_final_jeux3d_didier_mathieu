@@ -5,15 +5,21 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// Gère le placement d'un bâtiment sur la carte.
+/// Gère le placement des bâtiments sur la carte, notamment leur déplacement et leur validation avant placement.
 /// </summary>
 /// <remarks>
 /// Classe inspirée de la classe FabriqueTour des notes de cours d'Alexandre Ouellet, adaptée aux bâtiments
 /// du simulateur de ville.
-/// Source : https://cours-alexandre-ouellet.github.io/jeux-3d/abc/placer-tour/
+/// Source : <see href="https://cours-alexandre-ouellet.github.io/jeux-3d/abc/placer-tour/">420-5A4-VI Jeux 3D - Positionner les tours</see>.
 /// </remarks>
 public class FabriquerBatiment : MonoBehaviour
 {
+    [SerializeField, Tooltip("Interface du jeu.")]
+    private InterfaceJeu menuConstruction;
+
+    [SerializeField, Tooltip("Grille de placement")]
+    private GrilleConstruction grille;
+
     private GameObject prefabBatiment;
 
     private GameObject batimentEnPlacement;
@@ -21,12 +27,6 @@ public class FabriquerBatiment : MonoBehaviour
     private GestionnaireJeu gestionnaireJeu;
 
     private bool placementValide;
-
-    [SerializeField, Tooltip("")]
-    private InterfaceJeu menuConstruction;
-
-    [SerializeField]
-    private GrilleConstruction grille;
 
     private ValidateurPlacement validation;
 
@@ -74,6 +74,8 @@ public class FabriquerBatiment : MonoBehaviour
 
         validation = batimentEnPlacement.GetComponent<ValidateurPlacement>();
 
+        menuConstruction.AfficherGrille();
+
         InputActionAsset actions = gestionnaireJeu.Controles.actions;
         actions["DeplacerSouris"].performed += SuivreSouris;
         actions["ClicGauche"].performed += PlacerBatiment;
@@ -118,6 +120,10 @@ public class FabriquerBatiment : MonoBehaviour
         if (Physics.Raycast(rayon, out RaycastHit infoRaycast, float.MaxValue, LayerMask.GetMask("Map")))
         {
             batimentEnPlacement.transform.position = grille.ObtenirPositionAlignee(infoRaycast.point, casesOccupees.x, casesOccupees.y);
+
+            bool horsLimites = !grille.EstDansLimites(batimentEnPlacement.transform.position, casesOccupees.x, casesOccupees.y);
+
+            validation.DefinirHorsLimites(horsLimites);
         }
     }
 
@@ -148,6 +154,7 @@ public class FabriquerBatiment : MonoBehaviour
             validation.enabled = false;
             batimentEnPlacement = null;
             menuConstruction.DeselectionnerBouton();
+            menuConstruction.MasquerGrille();
             DesabonnerEvenements();
         }
     }
@@ -162,6 +169,7 @@ public class FabriquerBatiment : MonoBehaviour
             Destroy(batimentEnPlacement);
             batimentEnPlacement = null;
             menuConstruction.DeselectionnerBouton();
+            menuConstruction.MasquerGrille();
             DesabonnerEvenements();
         }
     }
