@@ -20,7 +20,7 @@ public class FabriquerBatiment : MonoBehaviour
     [SerializeField, Tooltip("Grille de placement")]
     private GrilleConstruction grille;
 
-    private GameObject prefabBatiment;
+    private DonneesBatiments donneesBatiment;
 
     private GameObject batimentEnPlacement;
 
@@ -32,10 +32,6 @@ public class FabriquerBatiment : MonoBehaviour
 
     private Vector2Int casesOccupees;
 
-    private void Awake()
-    {
-        prefabBatiment = null;
-    }
 
     private void Start()
     {
@@ -46,11 +42,11 @@ public class FabriquerBatiment : MonoBehaviour
     /// Choisit le bâtiment à construire et commence son placement.
     /// </summary>
     /// <param name="prefab">Le prefab du bâtiment choisi par le joueur.</param>
-    public void AssignerBatimentPrefab(GameObject prefab)
+    public void AssignerBatimentPrefab(DonneesBatiments donnees)
     {
         menuConstruction.DeselectionnerBouton();
         AnnulerPlacementEnCours();
-        prefabBatiment = prefab;
+        donneesBatiment = donnees;
         CommencerPlacement();
     }
 
@@ -63,7 +59,7 @@ public class FabriquerBatiment : MonoBehaviour
     /// </remarks>
     public void CommencerPlacement()
     {
-        batimentEnPlacement = Instantiate(prefabBatiment);
+        batimentEnPlacement = Instantiate(donneesBatiment.Prefab);
 
         Batiment batiment = batimentEnPlacement.GetComponent<Batiment>();
         batiment.AssignerGrille(grille);
@@ -80,6 +76,7 @@ public class FabriquerBatiment : MonoBehaviour
         actions["DeplacerSouris"].performed += SuivreSouris;
         actions["ClicGauche"].performed += PlacerBatiment;
         actions["ClicDroit"].performed += AnnulerPlacement;
+        actions["TournerBatiment"].performed += TournerBatiment;
     }
 
     /// <summary>
@@ -98,6 +95,7 @@ public class FabriquerBatiment : MonoBehaviour
         actions["DeplacerSouris"].performed -= SuivreSouris;
         actions["ClicGauche"].performed -= PlacerBatiment;
         actions["ClicDroit"].performed -= AnnulerPlacement;
+        actions["TournerBatiment"].performed -= TournerBatiment;
     }
 
     /// <summary>
@@ -143,6 +141,9 @@ public class FabriquerBatiment : MonoBehaviour
         if (!validation.PeutEtrePlace())
             return;
 
+        if (!gestionnaireJeu.PeutPayer(donneesBatiment.Cout))
+            return;
+
         Vector2 positionSouris = Mouse.current.position.ReadValue();
         Ray rayon = gestionnaireJeu.CameraPrincipale.ScreenPointToRay(positionSouris);
 
@@ -150,6 +151,8 @@ public class FabriquerBatiment : MonoBehaviour
         {
 
             batimentEnPlacement.transform.position = grille.ObtenirPositionAlignee(infoRaycast.point, casesOccupees.x, casesOccupees.y);
+
+            gestionnaireJeu.Depenser(donneesBatiment.Cout);
 
             validation.enabled = false;
             batimentEnPlacement = null;
@@ -206,5 +209,18 @@ public class FabriquerBatiment : MonoBehaviour
         EventSystem.current.RaycastAll(donnees, resultats);
 
         return resultats.Count > 0;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="contexte"></param>
+    public void TournerBatiment(InputAction.CallbackContext contexte)
+    {
+        if (batimentEnPlacement == null)
+            return;
+
+        batimentEnPlacement.transform.Rotate(0f, 90f, 0f);
+        casesOccupees = new Vector2Int(casesOccupees.y, casesOccupees.x);
     }
 }

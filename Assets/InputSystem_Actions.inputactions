@@ -85,6 +85,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "TournerBatiment",
+                    "type": "Button",
+                    "id": "02bc7bef-4266-4bdb-96f8-7080c01adf6a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -283,6 +293,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "MenuAide",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6d8a79db-dcc0-4812-b502-269ef6876232",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TournerBatiment",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

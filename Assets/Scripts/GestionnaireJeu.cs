@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 /// <summary>
-/// Pour l'instant, provient entièrement des notes de cours. Va probablement changer, sinon changer danas emprunter...
+/// 
 /// </summary>
 public class GestionnaireJeu : MonoBehaviour
 {
+    public event Action<int> ArgentModifie;
+
     public static GestionnaireJeu Instance { get; private set; }
 
     [field: SerializeField, Tooltip("Référence au PlayerInput pour gérer les entrées")]
@@ -13,6 +16,11 @@ public class GestionnaireJeu : MonoBehaviour
 
     [field: SerializeField, Tooltip("Référence à la caméra principale")]
     public Camera CameraPrincipale { get; private set; }
+
+    [SerializeField, Tooltip("")]
+    private int argentDepart = 1000;
+
+    public int Argent { get; private set; }
 
     private void Awake()
     {
@@ -24,5 +32,30 @@ public class GestionnaireJeu : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        Argent = argentDepart;
+    }
+
+    public bool PeutPayer(int montant)
+    {
+        if (montant > Argent)
+            return false;
+
+        return true;
+    }
+
+    public void Depenser(int montant)
+    {
+        if (!PeutPayer(montant))
+            return;
+
+        Argent -= montant;
+        ArgentModifie?.Invoke(Argent);
+    }
+
+    public void Gagner(int montant)
+    {
+        Argent += montant;
+        ArgentModifie?.Invoke(Argent);
     }
 }

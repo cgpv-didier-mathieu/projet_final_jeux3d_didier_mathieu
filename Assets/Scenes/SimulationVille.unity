@@ -437,6 +437,7 @@ GameObject:
   - component: {fileID: 56730733}
   - component: {fileID: 56730732}
   - component: {fileID: 56730737}
+  - component: {fileID: 56730738}
   m_Layer: 5
   m_Name: BoutonEpicerie
   m_TagString: Untagged
@@ -561,8 +562,8 @@ MonoBehaviour:
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 8593175269997599728, guid: 7e09747fe113b5c4fa1cbb62d491f264, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: f22fe23903d22e047ab26edb0b30afee, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -621,6 +622,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &56730738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56730730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 11400000, guid: f22fe23903d22e047ab26edb0b30afee, type: 2}
+  nomTexte: {fileID: 205523346}
+  coutTexte: {fileID: 253236312}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &75744362
 GameObject:
   m_ObjectHideFlags: 0
@@ -700,6 +717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestionnaireJeu
   <Controles>k__BackingField: {fileID: 75744363}
   <CameraPrincipale>k__BackingField: {fileID: 1278546494}
+  argentDepart: 1000
 --- !u!114 &75744366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -762,7 +780,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 88.5, y: -50.65}
-  m_SizeDelta: {x: 118.26, y: 29.05}
+  m_SizeDelta: {x: 109.18, y: 29.05}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &90228596
 MonoBehaviour:
@@ -1304,6 +1322,7 @@ GameObject:
   - component: {fileID: 132718613}
   - component: {fileID: 132718612}
   - component: {fileID: 132718617}
+  - component: {fileID: 132718618}
   m_Layer: 5
   m_Name: BoutonMagasin
   m_TagString: Untagged
@@ -1428,8 +1447,8 @@ MonoBehaviour:
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 530961838754208026, guid: f1af28f5cc0a86546892025f2d9dfff7, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: eebc360440dda494095a5aa9c4b0c073, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -1488,6 +1507,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &132718618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132718610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 0}
+  nomTexte: {fileID: 0}
+  coutTexte: {fileID: 0}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &145051967
 GameObject:
   m_ObjectHideFlags: 0
@@ -1637,6 +1672,7 @@ GameObject:
   - component: {fileID: 146473570}
   - component: {fileID: 146473569}
   - component: {fileID: 146473568}
+  - component: {fileID: 146473571}
   m_Layer: 5
   m_Name: BarreHaut
   m_TagString: Untagged
@@ -1733,6 +1769,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &146473571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146473566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2439ba1762a5e1c478b8ac367c2f183c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarreHaut
+  texteArgent: {fileID: 288837108}
+  texteRevenu: {fileID: 1826248711}
+  textePopulation: {fileID: 879610299}
+  texteTemps: {fileID: 2096567330}
 --- !u!1 &173544296
 GameObject:
   m_ObjectHideFlags: 0
@@ -2083,7 +2135,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 88.5, y: -50.65}
-  m_SizeDelta: {x: 118.26, y: 29.05}
+  m_SizeDelta: {x: 106.77, y: 29.05}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &205523346
 MonoBehaviour:
@@ -2200,6 +2252,7 @@ GameObject:
   - component: {fileID: 215191972}
   - component: {fileID: 215191971}
   - component: {fileID: 215191976}
+  - component: {fileID: 215191977}
   m_Layer: 5
   m_Name: BoutonEcole
   m_TagString: Untagged
@@ -2324,8 +2377,8 @@ MonoBehaviour:
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 5303159617024252847, guid: 086c11d5efd63c24eae432bee3b0ca7d, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 3f819fcd127d3ec44acfea8aacf23b94, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -2384,6 +2437,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &215191977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 215191969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 11400000, guid: 3f819fcd127d3ec44acfea8aacf23b94, type: 2}
+  nomTexte: {fileID: 274548459}
+  coutTexte: {fileID: 2083457977}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &215593923
 GameObject:
   m_ObjectHideFlags: 0
@@ -5438,7 +5507,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: -473.6803}
-  m_SizeDelta: {x: 743, y: 130}
+  m_SizeDelta: {x: 561, y: 130}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &973815675
 MonoBehaviour:
@@ -5577,7 +5646,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Clic gauche : placer\nClic droit : annuler\nWASD : d\xE9placer la cam\xE9ra\nMolette
     : zoom\nE/Q : Pivoter la cam\xE9ra\nZ/X : Incliner la cam\xE9ra\nH : Afficher/Cacher
-    ce menu"
+    ce menu\nR : Tourner b\xE2timent"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5672,6 +5741,7 @@ GameObject:
   - component: {fileID: 995769257}
   - component: {fileID: 995769256}
   - component: {fileID: 995769261}
+  - component: {fileID: 995769262}
   m_Layer: 5
   m_Name: BoutonCaserne
   m_TagString: Untagged
@@ -5796,8 +5866,8 @@ MonoBehaviour:
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 2703043012197707953, guid: 36406f4e1022de444ba6ee869e5067c4, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: adc603c87408a0f4a903897ccd951e67, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5856,6 +5926,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &995769262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995769254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 11400000, guid: adc603c87408a0f4a903897ccd951e67, type: 2}
+  nomTexte: {fileID: 1916089550}
+  coutTexte: {fileID: 145051969}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &1009497036
 GameObject:
   m_ObjectHideFlags: 0
@@ -5967,6 +6053,7 @@ GameObject:
   - component: {fileID: 1015017900}
   - component: {fileID: 1015017899}
   - component: {fileID: 1015017904}
+  - component: {fileID: 1015017905}
   m_Layer: 5
   m_Name: BoutonHotelVille
   m_TagString: Untagged
@@ -6091,8 +6178,8 @@ MonoBehaviour:
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 8107832905513117891, guid: 73b7df951c8302442abcadbb344ab831, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 5476d4681287c3244af45c7613f84a00, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -6151,6 +6238,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &1015017905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015017897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 11400000, guid: 5476d4681287c3244af45c7613f84a00, type: 2}
+  nomTexte: {fileID: 1060791433}
+  coutTexte: {fileID: 947854830}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &1034420878
 GameObject:
   m_ObjectHideFlags: 0
@@ -7030,6 +7133,7 @@ GameObject:
   - component: {fileID: 1127699460}
   - component: {fileID: 1127699459}
   - component: {fileID: 1127699464}
+  - component: {fileID: 1127699465}
   m_Layer: 5
   m_Name: BoutonMaison1
   m_TagString: Untagged
@@ -7149,13 +7253,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
-        m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
-        m_MethodName: AssignerBatimentPrefab
-        m_Mode: 2
+      - m_Target: {fileID: 1127699465}
+        m_TargetAssemblyTypeName: BoutonBatiment, Assembly-CSharp
+        m_MethodName: Selectionner
+        m_Mode: 1
         m_Arguments:
-          m_ObjectArgument: {fileID: 5776675361833594372, guid: a3db12f75ddbe6341ad3ead5e6b27362, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7214,6 +7318,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &1127699465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1127699457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 11400000, guid: 4d277842188114a4eb0d6ad3d51e685d, type: 2}
+  nomTexte: {fileID: 1923006671}
+  coutTexte: {fileID: 1261703726}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &1158879378
 GameObject:
   m_ObjectHideFlags: 0
@@ -9884,6 +10004,7 @@ GameObject:
   - component: {fileID: 1798572345}
   - component: {fileID: 1798572344}
   - component: {fileID: 1798572349}
+  - component: {fileID: 1798572350}
   m_Layer: 5
   m_Name: BoutonMaison2
   m_TagString: Untagged
@@ -10008,8 +10129,8 @@ MonoBehaviour:
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 5513468952477284629, guid: fc04615c9457289469f9254eaafbd703, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: b593f70e24ef6b745a617bf12e2696c0, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -10068,6 +10189,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &1798572350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798572342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 11400000, guid: b593f70e24ef6b745a617bf12e2696c0, type: 2}
+  nomTexte: {fileID: 1263855465}
+  coutTexte: {fileID: 1158879380}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &1804295292
 GameObject:
   m_ObjectHideFlags: 0
@@ -10401,6 +10538,7 @@ GameObject:
   - component: {fileID: 1852203849}
   - component: {fileID: 1852203848}
   - component: {fileID: 1852203853}
+  - component: {fileID: 1852203854}
   m_Layer: 5
   m_Name: BoutonMaison3
   m_TagString: Untagged
@@ -10525,8 +10663,8 @@ MonoBehaviour:
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 8063926175303268841, guid: ce11ca7962eb89d49890510871b82c63, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: c2b4c9e9e0fed69489ad6f897ef99cda, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -10585,6 +10723,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9647059, g: 0.76862746, b: 0.3254902, a: 1}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!114 &1852203854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852203846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
+  donneesBatiment: {fileID: 11400000, guid: c2b4c9e9e0fed69489ad6f897ef99cda, type: 2}
+  nomTexte: {fileID: 2046752491}
+  coutTexte: {fileID: 1981528226}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &1913886789
 GameObject:
   m_ObjectHideFlags: 0
