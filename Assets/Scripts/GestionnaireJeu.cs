@@ -8,6 +8,7 @@ using System;
 public class GestionnaireJeu : MonoBehaviour
 {
     public event Action<int> ArgentModifie;
+    public event Action<int> PopulationModifie;
 
     public static GestionnaireJeu Instance { get; private set; }
 
@@ -22,6 +23,8 @@ public class GestionnaireJeu : MonoBehaviour
 
     public int Argent { get; private set; }
 
+    public int Population { get; private set; }
+
     private void Awake()
     {
         if (Instance == null)
@@ -34,6 +37,8 @@ public class GestionnaireJeu : MonoBehaviour
         }
 
         Argent = argentDepart;
+
+        Population = 0;
     }
 
     public bool PeutPayer(int montant)
@@ -57,5 +62,11 @@ public class GestionnaireJeu : MonoBehaviour
     {
         Argent += montant;
         ArgentModifie?.Invoke(Argent);
+    }
+
+    public void AjouterHabitants(int population)
+    {
+        Population += population;
+        PopulationModifie?.Invoke(Population);
     }
 }

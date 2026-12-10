@@ -16,6 +16,9 @@ public class InterfaceJeu : MonoBehaviour
     [SerializeField, Tooltip("Grille de construction à afficher.")]
     private AffichageGrille affichageGrille;
 
+    [SerializeField, Tooltip("Gestionnaire du placement des bâtiments.")]
+    private FabriquerBatiment fabriquerBatiment;
+
     // La barre d'en bas active (ex: service).
     private GameObject panneauActif;
 
@@ -53,6 +56,8 @@ public class InterfaceJeu : MonoBehaviour
     /// </summary>
     public void Retour()
     {
+        fabriquerBatiment.AnnulerPlacementEnCours();
+
         if (panneauActif != null)
         {
             panneauActif.SetActive(false);

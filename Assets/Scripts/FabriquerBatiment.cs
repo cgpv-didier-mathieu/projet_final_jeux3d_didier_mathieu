@@ -153,6 +153,7 @@ public class FabriquerBatiment : MonoBehaviour
             batimentEnPlacement.transform.position = grille.ObtenirPositionAlignee(infoRaycast.point, casesOccupees.x, casesOccupees.y);
 
             gestionnaireJeu.Depenser(donneesBatiment.Cout);
+            gestionnaireJeu.AjouterHabitants(donneesBatiment.NouveauxHabitants);
 
             validation.enabled = false;
             batimentEnPlacement = null;
@@ -165,7 +166,7 @@ public class FabriquerBatiment : MonoBehaviour
     /// <summary>
     /// Détruit le bâtiment en cours de placement, s'il y en a un, et désélectionne le bouton du menu.
     /// </summary>
-    private void AnnulerPlacementEnCours()
+    public void AnnulerPlacementEnCours()
     {
         if (batimentEnPlacement != null)
         {

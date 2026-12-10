@@ -1519,9 +1519,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cbae5a70e79e23438aebfe32f6bcfc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoutonBatiment
-  donneesBatiment: {fileID: 0}
-  nomTexte: {fileID: 0}
-  coutTexte: {fileID: 0}
+  donneesBatiment: {fileID: 11400000, guid: eebc360440dda494095a5aa9c4b0c073, type: 2}
+  nomTexte: {fileID: 90228596}
+  coutTexte: {fileID: 1058467318}
   fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &145051967
 GameObject:
@@ -2944,6 +2944,7 @@ MonoBehaviour:
   panneauPrincipal: {fileID: 185135364}
   menuAide: {fileID: 1794992128}
   affichageGrille: {fileID: 129151325}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &288837106
 GameObject:
   m_ObjectHideFlags: 0
@@ -10312,7 +10313,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 0, y: -3.0304073e-12, z: 2.7210924e-20, w: 3.67447e-40}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0

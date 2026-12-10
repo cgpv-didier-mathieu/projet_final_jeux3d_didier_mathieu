@@ -21,8 +21,10 @@ public class BarreHaut : MonoBehaviour
     {
         gestionnaireJeu = GestionnaireJeu.Instance;
         gestionnaireJeu.ArgentModifie += MettreAJourArgent;
+        gestionnaireJeu.PopulationModifie += MettreAJourPopulation;
 
         MettreAJourArgent(gestionnaireJeu.Argent);
+        MettreAJourPopulation(gestionnaireJeu.Population);
     }
 
     private void OnDestroy()
@@ -30,11 +32,17 @@ public class BarreHaut : MonoBehaviour
         if (gestionnaireJeu != null)
         {
             gestionnaireJeu.ArgentModifie -= MettreAJourArgent;
+            gestionnaireJeu.PopulationModifie -= MettreAJourPopulation;
         }
     }
 
     private void MettreAJourArgent(int argent)
     {
         texteArgent.text = argent.ToString() + " $";
+    }
+
+    private void MettreAJourPopulation(int population)
+    {
+        textePopulation.text = population.ToString();
     }
 }
