@@ -20,11 +20,16 @@ public class FabriquerBatiment : MonoBehaviour
     [SerializeField, Tooltip("Grille de placement")]
     private GrilleConstruction grille;
 
+    [SerializeField, Tooltip("Gestionnaire de l'économie de la ville.")]
+    private GestionnaireEconomie economie;
+
     private DonneesBatiments donneesBatiment;
 
     private GameObject batimentEnPlacement;
 
     private GestionnaireJeu gestionnaireJeu;
+
+    private GestionnaireEconomie gestionnaireEconomie;
 
     private bool placementValide;
 
@@ -32,10 +37,13 @@ public class FabriquerBatiment : MonoBehaviour
 
     private Vector2Int casesOccupees;
 
+    private bool batimentUniqueConstruit = false;
+
 
     private void Start()
     {
         gestionnaireJeu = GestionnaireJeu.Instance;
+        gestionnaireEconomie = GestionnaireEconomie.Instance;
     }
 
     /// <summary>
@@ -44,6 +52,9 @@ public class FabriquerBatiment : MonoBehaviour
     /// <param name="prefab">Le prefab du bâtiment choisi par le joueur.</param>
     public void AssignerBatimentPrefab(DonneesBatiments donnees)
     {
+        if (donnees.EstUnique && batimentUniqueConstruit)
+            return;
+
         menuConstruction.DeselectionnerBouton();
         AnnulerPlacementEnCours();
         donneesBatiment = donnees;
@@ -154,6 +165,10 @@ public class FabriquerBatiment : MonoBehaviour
 
             gestionnaireJeu.Depenser(donneesBatiment.Cout);
             gestionnaireJeu.AjouterHabitants(donneesBatiment.NouveauxHabitants);
+            gestionnaireEconomie.AjouterRevenu(donneesBatiment.RevenuParCycle);
+
+            if (donneesBatiment.EstUnique)
+                batimentUniqueConstruit = true;
 
             validation.enabled = false;
             batimentEnPlacement = null;

@@ -15,4 +15,5 @@ MonoBehaviour:
   <Nom>k__BackingField: Maison 2
   <Cout>k__BackingField: 450
   <RevenuParCycle>k__BackingField: 10
+  <NouveauxHabitants>k__BackingField: 4
   <Prefab>k__BackingField: {fileID: 5513468952477284629, guid: fc04615c9457289469f9254eaafbd703, type: 3}

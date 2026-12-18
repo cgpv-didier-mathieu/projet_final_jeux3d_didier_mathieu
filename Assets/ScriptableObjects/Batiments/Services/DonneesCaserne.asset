@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
   <Nom>k__BackingField: Caserne
   <Cout>k__BackingField: 800
-  <RevenuParCycle>k__BackingField: 0
+  <RevenuParCycle>k__BackingField: 100
+  <NouveauxHabitants>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: 2703043012197707953, guid: 36406f4e1022de444ba6ee869e5067c4, type: 3}

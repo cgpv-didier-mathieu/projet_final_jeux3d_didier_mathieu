@@ -15,6 +15,9 @@ public class DonneesBatiments : ScriptableObject
     [field: SerializeField, Tooltip("")]
     public int NouveauxHabitants { get; private set; }
 
+    [field: SerializeField, Tooltip("")]
+    public bool EstUnique { get; private set; }
+
     [Header("")]
     [field: SerializeField, Tooltip("")]
     public GameObject Prefab { get; private set; }

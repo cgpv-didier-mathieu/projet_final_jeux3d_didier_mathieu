@@ -37,6 +37,9 @@ public class ValidateurPlacement : MonoBehaviour
     /// <param name="other">Le collider de l'objet qui entre en contact avec le bâtiment.</param>
     private void OnTriggerEnter(Collider other)
     {
+        if (!enabled)
+            return;
+
         if (other.CompareTag("Batiment") || other.CompareTag("Route"))
         { 
             nbContacts++;
@@ -50,6 +53,9 @@ public class ValidateurPlacement : MonoBehaviour
     /// <param name="other">Le collider de l'objet qui quitte le contact avec le bâtiment.</param>
     private void OnTriggerExit(Collider other)
     {
+        if (!enabled)
+            return;
+
         if (other.CompareTag("Batiment") || other.CompareTag("Route"))
         { 
             nbContacts--;

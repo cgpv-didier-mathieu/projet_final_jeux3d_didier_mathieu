@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
   <Nom>k__BackingField: Hotel de ville
   <Cout>k__BackingField: 1000
-  <RevenuParCycle>k__BackingField: 10
+  <RevenuParCycle>k__BackingField: 150
+  <NouveauxHabitants>k__BackingField: 0
+  <EstUnique>k__BackingField: 1
   <Prefab>k__BackingField: {fileID: 8107832905513117891, guid: 73b7df951c8302442abcadbb344ab831, type: 3}

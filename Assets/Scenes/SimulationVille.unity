@@ -651,6 +651,8 @@ GameObject:
   - component: {fileID: 75744365}
   - component: {fileID: 75744366}
   - component: {fileID: 75744367}
+  - component: {fileID: 75744368}
+  - component: {fileID: 75744369}
   m_Layer: 0
   m_Name: GestionnaireJeu
   m_TagString: Untagged
@@ -732,6 +734,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FabriquerBatiment
   menuConstruction: {fileID: 282732439}
   grille: {fileID: 940472343}
+  economie: {fileID: 75744368}
 --- !u!114 &75744367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -745,6 +748,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ValidateurPlacement
   materiauInvalide: {fileID: 2100000, guid: 85e7982e28d7d5242a901c971b0565b0, type: 2}
+--- !u!114 &75744368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 75744362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d697085d202462346aae0af8bcc6fca3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestionnaireEconomie
+  dureeCycle: 6
+  tauxImposition: 2
+--- !u!114 &75744369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 75744362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6fd4e0c242266419e96e24b8fca9ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestionnaireTemps
 --- !u!1 &90228594
 GameObject:
   m_ObjectHideFlags: 0
