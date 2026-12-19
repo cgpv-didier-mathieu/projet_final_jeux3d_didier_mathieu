@@ -177,6 +177,8 @@ public class Batiment : MonoBehaviour
         habitantsActuels = NiveauVise.NouveauxHabitants;
         GestionnaireEconomie.Instance.AjouterRevenu(revenuActuel);
 
+        AppliquerApparence(NiveauVise);
+
         Niveau++;
         NiveauVise = null;
         AmeliorationDemandee = false;
