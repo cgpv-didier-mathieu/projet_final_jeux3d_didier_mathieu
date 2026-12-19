@@ -1,13 +1,60 @@
+using System;
 using UnityEngine;
+using EtatsBatiment;
 
 /// <summary>
 /// Gère les dimensions d'un bâtiment et détermine le nombre de cases qu'il occupe sur la grille.
 /// </summary>
+/// /// <remarks>
+/// La structure de la machine à états s'inspire des notes de cours d'Alexandre Ouellet.
+/// Source : https://cours-alexandre-ouellet.github.io/jeux-3d/abc/gestion-etats-tour/
+/// </remarks>
 public class Batiment : MonoBehaviour
 {
+    public event Action<Batiment> NiveauModifie;
+
     private GrilleConstruction grille;
     private int largeurCases;
     private int profondeurCases;
+
+    private DonneesBatiments donnees;
+
+    private int revenuActuel;
+    private int habitantsActuels;
+
+    private EtatBatiment etatActuel;
+
+    public int Niveau { get; private set; } = 1;
+
+    public bool EstPlace { get; private set; }
+
+    public bool AmeliorationDemandee { get; private set; }
+
+    public NiveauBatiment NiveauVise { get; private set; }
+
+    public float TempsAmelioration { get; set; }
+
+    public string NomBatiment => donnees.Nom;
+
+    public bool PeutEtreAmeliore => EstPlace && !AmeliorationDemandee && Niveau - 1 < donnees.Ameliorations.Length;
+
+    private void Awake()
+    {
+        etatActuel = new EtatConstruction();
+        etatActuel.OnEntrer(this);
+    }
+
+    private void Update()
+    {
+        EtatBatiment prochainEtat = etatActuel.OnExecuter(this);
+
+        if (prochainEtat != etatActuel)
+        {
+            etatActuel.OnSortir(this);
+            etatActuel = prochainEtat;
+            etatActuel.OnEntrer(this);
+        }
+    }
 
     /// <summary>
     /// Initialise les dimensions du bâtiment en calculant le nombre de cases qu'il occupe.
@@ -65,5 +112,69 @@ public class Batiment : MonoBehaviour
     public Vector2Int ObtenirCasesOccupees()
     {
         return new Vector2Int(largeurCases, profondeurCases);
+    }
+
+    public void AssignerDonnees(DonneesBatiments donnees)
+    {
+        this.donnees = donnees;
+        revenuActuel = donnees.RevenuParCycle;
+        habitantsActuels = donnees.NouveauxHabitants;
+    }
+
+    public void Placer()
+    {
+        EstPlace = true;
+    }
+
+    public NiveauBatiment ObtenirProchainNiveau()
+    {
+        if (Niveau - 1 >= donnees.Ameliorations.Length)
+            return null;
+
+        return donnees.Ameliorations[Niveau - 1];
+    }
+
+    public bool Ameliorer()
+    {
+        if (!PeutEtreAmeliore)
+            return false;
+
+        NiveauBatiment cible = ObtenirProchainNiveau();
+        GestionnaireJeu jeu = GestionnaireJeu.Instance;
+
+        if (!jeu.PeutPayer(cible.CoutAmelioration))
+            return false;
+
+        jeu.Depenser(cible.CoutAmelioration);
+        NiveauVise = cible;
+        AmeliorationDemandee = true;
+        return true;
+    }
+
+    public void SuspendreRevenu()
+    {
+        GestionnaireEconomie.Instance.AjouterRevenu(-revenuActuel);
+    }
+
+    public void AppliquerNiveauVise()
+    {
+        if (NiveauVise == null)
+        {
+            Debug.LogError($"NiveauVise est null : impossible d'améliorer {name}.");
+            return;
+        }
+
+        // Les habitants du niveau visé sont un total : on ajoute seulement la différence.
+        GestionnaireJeu.Instance.AjouterHabitants(NiveauVise.NouveauxHabitants - habitantsActuels);
+
+        revenuActuel = NiveauVise.RevenuParCycle;
+        habitantsActuels = NiveauVise.NouveauxHabitants;
+        GestionnaireEconomie.Instance.AjouterRevenu(revenuActuel);
+
+        Niveau++;
+        NiveauVise = null;
+        AmeliorationDemandee = false;
+
+        NiveauModifie?.Invoke(this);
     }
 }

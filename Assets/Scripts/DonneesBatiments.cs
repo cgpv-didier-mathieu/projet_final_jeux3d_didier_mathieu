@@ -21,4 +21,8 @@ public class DonneesBatiments : ScriptableObject
     [Header("")]
     [field: SerializeField, Tooltip("")]
     public GameObject Prefab { get; private set; }
+
+    [Header("")]
+    [field: SerializeField, Tooltip("")]
+    public NiveauBatiment[] Ameliorations { get; private set; }
 }

@@ -23,6 +23,9 @@ public class FabriquerBatiment : MonoBehaviour
     [SerializeField, Tooltip("Gestionnaire de l'économie de la ville.")]
     private GestionnaireEconomie economie;
 
+    [SerializeField, Tooltip("Gestionnaire des routes.")]
+    private FabriquerRoute fabriquerRoute;
+
     private DonneesBatiments donneesBatiment;
 
     private GameObject batimentEnPlacement;
@@ -39,6 +42,8 @@ public class FabriquerBatiment : MonoBehaviour
 
     private bool batimentUniqueConstruit = false;
 
+    public bool EstEnPlacement => batimentEnPlacement != null;
+
 
     private void Start()
     {
@@ -52,6 +57,8 @@ public class FabriquerBatiment : MonoBehaviour
     /// <param name="prefab">Le prefab du bâtiment choisi par le joueur.</param>
     public void AssignerBatimentPrefab(DonneesBatiments donnees)
     {
+        fabriquerRoute.AnnulerModeRoute();
+
         if (donnees.EstUnique && batimentUniqueConstruit)
             return;
 
@@ -74,6 +81,7 @@ public class FabriquerBatiment : MonoBehaviour
 
         Batiment batiment = batimentEnPlacement.GetComponent<Batiment>();
         batiment.AssignerGrille(grille);
+        batiment.AssignerDonnees(donneesBatiment);
 
         batiment.Initialiser();
 
@@ -171,6 +179,7 @@ public class FabriquerBatiment : MonoBehaviour
                 batimentUniqueConstruit = true;
 
             validation.enabled = false;
+            batimentEnPlacement.GetComponent<Batiment>().Placer();
             batimentEnPlacement = null;
             menuConstruction.DeselectionnerBouton();
             menuConstruction.MasquerGrille();
@@ -216,7 +225,7 @@ public class FabriquerBatiment : MonoBehaviour
     /// de langage]. https://claude.ai
     /// </remarks>
     /// <returns>True si la souris est au-dessus de l'interface, sinon false.</returns>
-    private bool SourisSurUI()
+    public bool SourisSurUI()
     {
         PointerEventData donnees = new PointerEventData(EventSystem.current);
         donnees.position = Mouse.current.position.ReadValue();
