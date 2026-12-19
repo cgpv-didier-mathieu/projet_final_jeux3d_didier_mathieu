@@ -807,7 +807,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04bb64fb77de3514baaa01ea36fcf9ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionBatiment
-  fabriquerBatiment: {fileID: 0}
+  fabriquerBatiment: {fileID: 75744366}
 --- !u!1 &90228594
 GameObject:
   m_ObjectHideFlags: 0
@@ -4015,9 +4015,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744370}
-        m_TargetAssemblyTypeName: FabriquerRoute, Assembly-CSharp
-        m_MethodName: AnnulerRoute
+      - m_Target: {fileID: 282732440}
+        m_TargetAssemblyTypeName: PanneauAmelioration, Assembly-CSharp
+        m_MethodName: Fermer
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10416,9 +10416,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744370}
-        m_TargetAssemblyTypeName: FabriquerRoute, Assembly-CSharp
-        m_MethodName: ConfirmerRoute
+      - m_Target: {fileID: 282732440}
+        m_TargetAssemblyTypeName: PanneauAmelioration, Assembly-CSharp
+        m_MethodName: Confirmer
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
