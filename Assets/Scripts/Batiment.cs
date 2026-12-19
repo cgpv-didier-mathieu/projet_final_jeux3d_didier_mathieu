@@ -24,6 +24,10 @@ public class Batiment : MonoBehaviour
 
     private EtatBatiment etatActuel;
 
+    private Renderer[] renderersNiveau1;
+
+    private GameObject visuelActuel;
+
     public int Niveau { get; private set; } = 1;
 
     public bool EstPlace { get; private set; }
@@ -40,6 +44,8 @@ public class Batiment : MonoBehaviour
 
     private void Awake()
     {
+        renderersNiveau1 = GetComponentsInChildren<Renderer>();
+
         etatActuel = new EtatConstruction();
         etatActuel.OnEntrer(this);
     }
@@ -176,5 +182,21 @@ public class Batiment : MonoBehaviour
         AmeliorationDemandee = false;
 
         NiveauModifie?.Invoke(this);
+    }
+
+    private void AppliquerApparence(NiveauBatiment niveau)
+    {
+        if (niveau.PrefabVisuel == null)
+            return;
+
+        foreach (Renderer rendu in renderersNiveau1)
+        {
+            rendu.enabled = false;
+        }
+
+        if (visuelActuel != null)
+            Destroy(visuelActuel);
+
+        visuelActuel = Instantiate(niveau.PrefabVisuel, transform);
     }
 }

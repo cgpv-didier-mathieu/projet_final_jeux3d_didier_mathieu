@@ -23,4 +23,7 @@ public class NiveauBatiment : ScriptableObject
 
     [field: SerializeField, Tooltip("Durée des travaux d'amélioration (en secondes).")]
     public float DureeAmelioration { get; private set; }
+
+    [field: SerializeField, Tooltip("Prefab du modèle visuel de ce niveau (sans script ni collider).")]
+    public GameObject PrefabVisuel { get; private set; }
 }

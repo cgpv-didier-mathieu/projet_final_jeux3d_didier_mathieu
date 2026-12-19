@@ -16,4 +16,7 @@ MonoBehaviour:
   <Cout>k__BackingField: 300
   <RevenuParCycle>k__BackingField: 10
   <NouveauxHabitants>k__BackingField: 3
+  <EstUnique>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: 5776675361833594372, guid: a3db12f75ddbe6341ad3ead5e6b27362, type: 3}
+  <Ameliorations>k__BackingField:
+  - {fileID: 11400000, guid: ddab72fad3049314f9c4689f3cdbf0df, type: 2}
