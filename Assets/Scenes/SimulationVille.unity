@@ -721,7 +721,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestionnaireJeu
   <Controles>k__BackingField: {fileID: 75744363}
   <CameraPrincipale>k__BackingField: {fileID: 1278546494}
-  argentDepart: 1000
+  argentDepart: 2000
 --- !u!114 &75744366
 MonoBehaviour:
   m_ObjectHideFlags: 0

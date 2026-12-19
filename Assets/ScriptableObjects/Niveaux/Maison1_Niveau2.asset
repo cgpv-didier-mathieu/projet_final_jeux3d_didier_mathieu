@@ -16,3 +16,4 @@ MonoBehaviour:
   <RevenuParCycle>k__BackingField: 40
   <NouveauxHabitants>k__BackingField: 10
   <DureeAmelioration>k__BackingField: 5
+  <PrefabVisuel>k__BackingField: {fileID: 5776675361833594372, guid: 50a90d392fee7804d828c04e7f81c6f3, type: 3}
