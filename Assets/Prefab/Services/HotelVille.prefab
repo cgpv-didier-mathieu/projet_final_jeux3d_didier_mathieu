@@ -109,7 +109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 737110b91d1d1df4cb3b253473a3b92d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Batiment
-  grille: {fileID: 0}
 --- !u!1001 &5144259465857993325
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -166,6 +165,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2300000, guid: b392c3200ebac344fbc91be43739f8c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 29ffc0a716a793341ad90bdaa6760c23, type: 2}
+    - target: {fileID: 2300000, guid: b392c3200ebac344fbc91be43739f8c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b1193b0d56d24b46a175ed18d59373b, type: 2}
+    - target: {fileID: 2300000, guid: b392c3200ebac344fbc91be43739f8c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dd71b03745e65154492fd1cf479333b4, type: 2}
+    - target: {fileID: 2300000, guid: b392c3200ebac344fbc91be43739f8c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2503f0e06e25a05439977fbed5917064, type: 2}
+    - target: {fileID: 2300000, guid: b392c3200ebac344fbc91be43739f8c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 29ffc0a716a793341ad90bdaa6760c23, type: 2}
     m_RemovedComponents:
     - {fileID: 9500000, guid: b392c3200ebac344fbc91be43739f8c0, type: 3}
     m_RemovedGameObjects: []
