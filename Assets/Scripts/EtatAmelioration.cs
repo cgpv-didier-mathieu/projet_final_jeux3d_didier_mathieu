@@ -1,29 +1,52 @@
+
 using UnityEngine;
 
 namespace EtatsBatiment
 {
-    /// <summary>
-    /// État pendant les travaux : le bâtiment ne produit plus de revenu. À la fin du délai,
-    /// le nouveau niveau est appliqué et le bâtiment redevient actif.
-    /// </summary>
     public class EtatAmelioration : EtatBatiment
     {
+        private bool visuelApplique;
+        private bool ameliorationTerminee;
+        private float tempsAnimationSortie;
+
         public override void OnEntrer(Batiment batiment)
         {
             batiment.TempsAmelioration = 0f;
+
+            visuelApplique = false;
+            ameliorationTerminee = false;
+            tempsAnimationSortie = 0f;
+
             batiment.SuspendreRevenu();
+            batiment.AfficherEchafaudage();
         }
 
         public override EtatBatiment OnExecuter(Batiment batiment)
         {
             batiment.TempsAmelioration += Time.deltaTime;
 
-            if (batiment.TempsAmelioration < batiment.NiveauVise.DureeAmelioration)
+            float tempsRestant = batiment.NiveauVise.DureeAmelioration - batiment.TempsAmelioration;
+
+            if (tempsRestant <= 0f && !visuelApplique)
             {
-                return this;
+                batiment.AppliquerVisuelNiveauVise();
+                batiment.MasquerEchafaudage();
+
+                visuelApplique = true;
+                ameliorationTerminee = true;
             }
 
-            return new EtatActif();
+            if (ameliorationTerminee)
+            {
+                tempsAnimationSortie += Time.deltaTime;
+
+                if (tempsAnimationSortie >= 1f)
+                {
+                    return new EtatActif();
+                }
+            }
+
+            return this;
         }
 
         public override void OnSortir(Batiment batiment)

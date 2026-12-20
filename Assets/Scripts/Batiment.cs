@@ -15,6 +15,12 @@ public class Batiment : MonoBehaviour
 
     public event Action<Batiment> Detruit;
 
+    [SerializeField, Tooltip("")]
+    private Animator animatorEchafaudage;
+
+    [SerializeField, Tooltip("")]
+    private Transform modeleInitial;
+
     private GrilleConstruction grille;
     private int largeurCases;
     private int profondeurCases;
@@ -48,7 +54,7 @@ public class Batiment : MonoBehaviour
 
     private void Awake()
     {
-        renderersNiveau1 = GetComponentsInChildren<Renderer>();
+        renderersNiveau1 = modeleInitial.GetComponentsInChildren<Renderer>(true);
 
         etatActuel = new EtatConstruction();
         etatActuel.OnEntrer(this);
@@ -181,10 +187,7 @@ public class Batiment : MonoBehaviour
     public void AppliquerNiveauVise()
     {
         if (NiveauVise == null)
-        {
-            Debug.LogError($"NiveauVise est null : impossible d'améliorer {name}.");
             return;
-        }
 
         revenuSuspendu = false;
 
@@ -194,8 +197,6 @@ public class Batiment : MonoBehaviour
         revenuActuel = NiveauVise.RevenuParCycle;
         habitantsActuels = NiveauVise.NouveauxHabitants;
         GestionnaireEconomie.Instance.AjouterRevenu(revenuActuel);
-
-        AppliquerApparence(NiveauVise);
 
         Niveau++;
         NiveauVise = null;
@@ -218,5 +219,23 @@ public class Batiment : MonoBehaviour
             Destroy(visuelActuel);
 
         visuelActuel = Instantiate(niveau.PrefabVisuel, transform);
+    }
+
+    public void AfficherEchafaudage()
+    {
+        animatorEchafaudage.SetBool("EnAmelioration", true);
+    }
+
+    public void MasquerEchafaudage()
+    {
+        animatorEchafaudage.SetBool("EnAmelioration", false);
+    }
+
+    public void AppliquerVisuelNiveauVise()
+    {
+        if (NiveauVise == null)
+            return;
+
+        AppliquerApparence(NiveauVise);
     }
 }
