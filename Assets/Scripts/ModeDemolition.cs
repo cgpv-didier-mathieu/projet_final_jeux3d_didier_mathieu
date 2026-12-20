@@ -25,7 +25,6 @@ public class ModeDemolition : MonoBehaviour
 
     private GestionnaireJeu gestionnaireJeu;
 
-    // Cible choisie par le joueur : un bâtiment OU un tracé de route.
     private Batiment batimentCible;
     private int groupeRouteCible;
 
@@ -39,12 +38,21 @@ public class ModeDemolition : MonoBehaviour
         actions["ClicGauche"].performed += DetecterCible;
         actions["ClicDroit"].performed += QuitterMode;
 
+        fabriquerBatiment.PlacementCommence += DesactiverMode;
+        fabriquerRoute.PlacementCommence += DesactiverMode;
+
         panneau.SetActive(false);
         indicateurMode.SetActive(false);
     }
 
     private void OnDestroy()
     {
+        if (fabriquerBatiment != null)
+            fabriquerBatiment.PlacementCommence -= DesactiverMode;
+
+        if (fabriquerRoute != null)
+            fabriquerRoute.PlacementCommence -= DesactiverMode;
+
         if (gestionnaireJeu != null && gestionnaireJeu.Controles != null)
         {
             InputActionAsset actions = gestionnaireJeu.Controles.actions;
@@ -92,6 +100,7 @@ public class ModeDemolition : MonoBehaviour
 
     /// <summary>
     /// Cherche un bâtiment, puis une route, sous la souris et demande confirmation.
+    /// Avec IA...
     /// </summary>
     private void DetecterCible(InputAction.CallbackContext contexte)
     {
