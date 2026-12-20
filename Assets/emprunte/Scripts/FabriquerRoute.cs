@@ -18,6 +18,8 @@ using TMPro;
 /// </summary>
 public class FabriquerRoute : MonoBehaviour
 {
+    public event System.Action PlacementCommence;
+
     [SerializeField, Tooltip("Données de la route.")]
     private DonneesBatiments donneesRoute;
 
@@ -94,6 +96,8 @@ public class FabriquerRoute : MonoBehaviour
     /// </summary>
     public void CommencerPlacement()
     {
+        PlacementCommence?.Invoke();
+
         DesabonnerEvenements();
 
         AnnulerRoute();
