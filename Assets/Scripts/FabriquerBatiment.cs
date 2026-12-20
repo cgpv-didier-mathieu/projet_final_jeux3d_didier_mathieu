@@ -14,6 +14,11 @@ using UnityEngine.EventSystems;
 /// </remarks>
 public class FabriquerBatiment : MonoBehaviour
 {
+    /// <summary>
+    /// Inspiré de FabriquerRoute
+    /// </summary>
+    public event System.Action PlacementCommence;
+
     [SerializeField, Tooltip("Interface du jeu.")]
     private InterfaceJeu menuConstruction;
 
@@ -77,6 +82,7 @@ public class FabriquerBatiment : MonoBehaviour
     /// </remarks>
     public void CommencerPlacement()
     {
+        PlacementCommence?.Invoke();
         batimentEnPlacement = Instantiate(donneesBatiment.Prefab);
 
         Batiment batiment = batimentEnPlacement.GetComponent<Batiment>();
