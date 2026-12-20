@@ -23,6 +23,8 @@ public class GestionnaireEconomie : MonoBehaviour
 
     private bool partieEnCours;
 
+    public float TauxImposition => tauxImposition;
+
     private void Awake()
     {
         if (Instance == null)
@@ -92,5 +94,11 @@ public class GestionnaireEconomie : MonoBehaviour
 
             CycleTermine?.Invoke(montant);
         }
+    }
+
+    public void DefinirTauxImposition(float taux)
+    {
+        tauxImposition = taux;
+        RevenuModifie?.Invoke(RevenuTotal);
     }
 }
