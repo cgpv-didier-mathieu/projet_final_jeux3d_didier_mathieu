@@ -13,6 +13,8 @@ public class Batiment : MonoBehaviour
 {
     public event Action<Batiment> NiveauModifie;
 
+    public event Action<Batiment> Detruit;
+
     private GrilleConstruction grille;
     private int largeurCases;
     private int profondeurCases;
@@ -21,6 +23,8 @@ public class Batiment : MonoBehaviour
 
     private int revenuActuel;
     private int habitantsActuels;
+
+    private bool revenuSuspendu;
 
     private EtatBatiment etatActuel;
 
@@ -160,6 +164,18 @@ public class Batiment : MonoBehaviour
     public void SuspendreRevenu()
     {
         GestionnaireEconomie.Instance.AjouterRevenu(-revenuActuel);
+        revenuSuspendu = true;
+    }
+
+    public void Detruire()
+    {
+        if (!revenuSuspendu)
+            GestionnaireEconomie.Instance.AjouterRevenu(-revenuActuel);
+
+        GestionnaireJeu.Instance.AjouterHabitants(-habitantsActuels);
+
+        Detruit?.Invoke(this);
+        Destroy(gameObject);
     }
 
     public void AppliquerNiveauVise()
@@ -169,6 +185,8 @@ public class Batiment : MonoBehaviour
             Debug.LogError($"NiveauVise est null : impossible d'améliorer {name}.");
             return;
         }
+
+        revenuSuspendu = false;
 
         // Les habitants du niveau visé sont un total : on ajoute seulement la différence.
         GestionnaireJeu.Instance.AjouterHabitants(NiveauVise.NouveauxHabitants - habitantsActuels);

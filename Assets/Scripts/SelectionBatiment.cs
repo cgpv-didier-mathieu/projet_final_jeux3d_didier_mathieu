@@ -9,6 +9,9 @@ public class SelectionBatiment : MonoBehaviour
     [SerializeField, Tooltip("Sert à savoir si un placement est en cours et si la souris est sur l'interface.")]
     private FabriquerBatiment fabriquerBatiment;
 
+    [SerializeField, Tooltip("Mode démolition : la sélection est ignorée quand il est actif.")]
+    private ModeDemolition demolition;
+
     private GestionnaireJeu gestionnaireJeu;
 
     private void Start()
@@ -26,6 +29,9 @@ public class SelectionBatiment : MonoBehaviour
     private void DetecterBatiment(InputAction.CallbackContext contexte)
     {
         if (fabriquerBatiment.EstEnPlacement)
+            return;
+
+        if (demolition != null && demolition.ModeActif)
             return;
 
         if (fabriquerBatiment.SourisSurUI())

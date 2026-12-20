@@ -179,12 +179,21 @@ public class FabriquerBatiment : MonoBehaviour
                 batimentUniqueConstruit = true;
 
             validation.enabled = false;
+            if (donneesBatiment.EstUnique)
+                batimentEnPlacement.GetComponent<Batiment>().Detruit += SurUniqueDetruit;
+
             batimentEnPlacement.GetComponent<Batiment>().Placer();
             batimentEnPlacement = null;
             menuConstruction.DeselectionnerBouton();
             menuConstruction.MasquerGrille();
             DesabonnerEvenements();
         }
+    }
+
+    private void SurUniqueDetruit(Batiment batiment)
+    {
+        batimentUniqueConstruit = false;
+        batiment.Detruit -= SurUniqueDetruit;
     }
 
     /// <summary>

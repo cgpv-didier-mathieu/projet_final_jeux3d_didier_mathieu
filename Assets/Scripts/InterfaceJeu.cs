@@ -19,6 +19,9 @@ public class InterfaceJeu : MonoBehaviour
     [SerializeField, Tooltip("Gestionnaire du placement des bâtiments.")]
     private FabriquerBatiment fabriquerBatiment;
 
+    [SerializeField, Tooltip("Mode démolition.")]
+    private ModeDemolition modeDemolition;
+
     // La barre d'en bas active (ex: service).
     private GameObject panneauActif;
 
@@ -57,6 +60,9 @@ public class InterfaceJeu : MonoBehaviour
     public void Retour()
     {
         fabriquerBatiment.AnnulerPlacementEnCours();
+
+        if (modeDemolition != null)
+            modeDemolition.DesactiverMode();
 
         if (panneauActif != null)
         {

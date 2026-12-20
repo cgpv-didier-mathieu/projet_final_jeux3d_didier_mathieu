@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using TMPro;
 
 /// <summary>
 /// Gère le tracé temporaire des routes sur la carte.
@@ -35,9 +36,18 @@ public class FabriquerRoute : MonoBehaviour
     [SerializeField, Tooltip("Panneau de confirmation de construction.")]
     private GameObject panneauConfirmation;
 
+    [SerializeField, Tooltip("Texte du panneau de confirmation qui affiche le coût.")]
+    private TextMeshProUGUI texteCout;
+
     private GestionnaireJeu gestionnaireJeu;
 
     private bool modeRouteActif = false;
+
+    // AJOUT PERSONNEL : numéro du dernier tracé confirmé (sert à détruire un tracé complet).
+    private int compteurTrace = 0;
+
+    // AJOUT PERSONNEL : permet à DemolitionRoute de savoir si le mode route est actif.
+    public bool ModeRouteActif => modeRouteActif;
     private bool estEnTrainDeTracer = false;
 
     // Routes déjà construites.
@@ -184,6 +194,10 @@ public class FabriquerRoute : MonoBehaviour
 
         if (routesApercus.Count > 0 && panneauConfirmation != null)
         {
+            // AJOUT PERSONNEL : affiche le coût avant la confirmation.
+            if (texteCout != null)
+                texteCout.text = $"Construire {routesApercus.Count} routes pour {coutTrace} $ ?";
+
             panneauConfirmation.SetActive(true);
         }
     }
@@ -469,6 +483,9 @@ public class FabriquerRoute : MonoBehaviour
             return;
         }
 
+        // AJOUT PERSONNEL : chaque tracé confirmé reçoit un numéro de groupe.
+        compteurTrace++;
+
         foreach (KeyValuePair<Vector2Int, GameObject> route in routesApercus)
         {
             Vector2Int coordonnees = route.Key;
@@ -477,6 +494,9 @@ public class FabriquerRoute : MonoBehaviour
             objetRoute.transform.position = ObtenirPositionCase(coordonnees);
 
             routesPlacees[coordonnees] = objetRoute;
+
+            // AJOUT PERSONNEL : mémorise le groupe sur chaque segment.
+            objetRoute.AddComponent<Route>().Groupe = compteurTrace;
 
             gestionnaireJeu.Depenser(donneesRoute.Cout);
         }
@@ -493,6 +513,30 @@ public class FabriquerRoute : MonoBehaviour
         ReinitialiserTrace();
 
         Debug.Log("Construction des routes confirmée.");
+    }
+
+    /// <summary>
+    /// AJOUT PERSONNEL : détruit tous les segments d'un tracé confirmé.
+    /// </summary>
+    /// <param name="groupe">Le numéro du tracé à détruire.</param>
+    public void DetruireGroupe(int groupe)
+    {
+        List<Vector2Int> aRetirer = new List<Vector2Int>();
+
+        foreach (KeyValuePair<Vector2Int, GameObject> paire in routesPlacees)
+        {
+            Route route = paire.Value.GetComponent<Route>();
+
+            if (route != null && route.Groupe == groupe)
+            {
+                Destroy(paire.Value);
+                aRetirer.Add(paire.Key);
+            }
+        }
+
+        // Libère les cases pour pouvoir reconstruire au même endroit.
+        foreach (Vector2Int cle in aRetirer)
+            routesPlacees.Remove(cle);
     }
 
     /// <summary>
