@@ -33,13 +33,13 @@ Pour construire une route, maintenir le clic gauche et déplacer la souris.
 2. Ajouter le dossier du projet.
 3. Ouvrir le projet avec Unity **6000.5.8f1**.
 4. Ouvrir la scène `MenuPrincipal`.
-5. Cliquer sur **Play**.
+5. Cliquer sur l'icone **Play**.
 
 ## Technologies utilisées
 
 - Unity 6
 - C#
-- Universal Render Pipeline (URP)
+- Universal Render Pipeline
 - TextMesh Pro
 - Cinemachine
 - Unity Input System
