@@ -102,7 +102,7 @@ public class FabriquerBatiment : MonoBehaviour
 
         InputActionAsset actions = gestionnaireJeu.Controles.actions;
         actions["DeplacerSouris"].performed += SuivreSouris;
-        actions["ClicGauche"].performed += PlacerBatiment;
+        actions["ClicGauche"].canceled += PlacerBatiment;
         actions["ClicDroit"].performed += AnnulerPlacement;
         actions["TournerBatiment"].performed += TournerBatiment;
     }
@@ -121,7 +121,7 @@ public class FabriquerBatiment : MonoBehaviour
 
         InputActionAsset actions = gestionnaireJeu.Controles.actions;
         actions["DeplacerSouris"].performed -= SuivreSouris;
-        actions["ClicGauche"].performed -= PlacerBatiment;
+        actions["ClicGauche"].canceled -= PlacerBatiment;
         actions["ClicDroit"].performed -= AnnulerPlacement;
         actions["TournerBatiment"].performed -= TournerBatiment;
     }
