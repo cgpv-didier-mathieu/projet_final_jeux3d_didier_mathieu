@@ -19,7 +19,7 @@ public class DonneesBatiments : ScriptableObject
     [field: SerializeField, Tooltip("Nombre d'habitants ajoutés à la population lors de la construction du bâtiment.")]
     public int NouveauxHabitants { get; private set; }
 
-    [field: SerializeField, Tooltip("Indique si un seul exemplaire de ce bâtiment peut être construit.s")]
+    [field: SerializeField, Tooltip("Indique si un seul exemplaire de ce bâtiment peut être construit.")]
     public bool EstUnique { get; private set; }
 
     [field: Header("Affichage du bâtiment.")]

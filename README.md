@@ -6,7 +6,7 @@ Quartier Zéro est un jeu de construction de ville réalisé avec Unity et C# da
 
 - Construire des bâtiments résidentiels, commerciaux et de services.
 - Construire des routes en traçant des chemins sur la carte.
-- Améliorer certains bâtiments pour augmenter leur statistiques.
+- Améliorer certains bâtiments pour augmenter leurs statistiques.
 - Gérer l'argent, les revenus et la population.
 - Modifier le taux d'imposition pour influencer les revenus de la ville.
 - Démolir des bâtiments et des routes.
@@ -37,7 +37,7 @@ Quartier Zéro est un jeu de construction de ville réalisé avec Unity et C# da
 2. Ajouter le dossier du projet.
 3. Ouvrir le projet avec Unity **6000.5.8f1**.
 4. Ouvrir la scène `MenuPrincipal`.
-5. Cliquer sur l'icone **Play**.
+5. Cliquer sur l'icône **Play**.
 
 ## Technologies utilisées
 
