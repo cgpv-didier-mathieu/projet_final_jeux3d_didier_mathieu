@@ -14,12 +14,12 @@ public class Batiment : MonoBehaviour
     #region Événements
 
     /// <summary>
-    /// 
+    /// Déclenché lorsque le bâtiment change de niveau.
     /// </summary>
     public event Action<Batiment> NiveauModifie;
 
     /// <summary>
-    /// 
+    /// Déclenché lorsque le bâtiment est détruit.
     /// </summary>
     public event Action<Batiment> Detruit;
 
@@ -28,10 +28,10 @@ public class Batiment : MonoBehaviour
     #region Paramètres
 
     // Références visuelles
-    [SerializeField, Tooltip("")]
+    [SerializeField, Tooltip("Contrôleur d'animation de l'échafaudage utilisé pendant une amélioration.")]
     private Animator animatorEchafaudage;
 
-    [SerializeField, Tooltip("")]
+    [SerializeField, Tooltip("Modèle visuel du bâtiment à son niveau initial.")]
     private Transform modeleInitial;
 
     private Renderer[] renderersNiveau1;
@@ -164,9 +164,9 @@ public class Batiment : MonoBehaviour
     #region Données et placement
 
     /// <summary>
-    /// 
+    /// Assigne les données du bâtiment et initialise ses revenus et sa population.
     /// </summary>
-    /// <param name="donnees"></param>
+    /// <param name="donnees">Les données associées au bâtiment.</param>
     public void AssignerDonnees(DonneesBatiments donnees)
     {
         this.donnees = donnees;
@@ -175,7 +175,7 @@ public class Batiment : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Indique que le bâtiment a été placé sur la grille.
     /// </summary>
     public void Placer()
     {
@@ -185,11 +185,11 @@ public class Batiment : MonoBehaviour
     #endregion
 
     #region Amélioration
-    
+
     /// <summary>
-    /// 
+    /// Retourne les données du prochain niveau d'amélioration disponible.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>Les données du prochain niveau ou null si aucun niveau n'est disponible.</returns>
     public NiveauBatiment ObtenirProchainNiveau()
     {
         if (Niveau - 1 >= donnees.Ameliorations.Length)
@@ -199,9 +199,9 @@ public class Batiment : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Demande une amélioration du bâtiment si les conditions sont respectées et que le joueur peut la payer.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>True si l'amélioration a été demandée, sinon false.</returns>
     public bool Ameliorer()
     {
         if (!PeutEtreAmeliore)
@@ -220,7 +220,7 @@ public class Batiment : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Applique les changements associés au nouveau niveau du bâtiment (revenus et habitants).
     /// </summary>
     public void AppliquerNiveauVise()
     {
@@ -247,7 +247,7 @@ public class Batiment : MonoBehaviour
     #region Revenu et destruction
 
     /// <summary>
-    /// 
+    /// Suspend les revenus générés par le bâtiment en retirant son revenu actuel du total de l'économie.
     /// </summary>
     public void SuspendreRevenu()
     {
@@ -255,6 +255,9 @@ public class Batiment : MonoBehaviour
         revenuSuspendu = true;
     }
 
+    /// <summary>
+    /// Retire les revenus et les habitants associés au bâtiment, déclenche son événement de destruction et supprime son objet.
+    /// </summary>
     public void Detruire()
     {
         if (!revenuSuspendu)
@@ -267,9 +270,9 @@ public class Batiment : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Remplace le modèle visuel actuel du bâtiment par celui correspondant au niveau indiqué.
     /// </summary>
-    /// <param name="niveau"></param>
+    /// <param name="niveau">Le niveau dont le modèle visuel doit être appliqué.</param>
     private void AppliquerApparence(NiveauBatiment niveau)
     {
         if (niveau.PrefabVisuel == null)
@@ -291,7 +294,7 @@ public class Batiment : MonoBehaviour
     #region Visuels
 
     /// <summary>
-    /// 
+    /// Active l'animation de l'échafaudage pendant l'amélioration du bâtiment.
     /// </summary>
     public void AfficherEchafaudage()
     {
@@ -300,7 +303,7 @@ public class Batiment : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Désactive l'animation de l'échafaudage lorsque l'amélioration est terminée.
     /// </summary>
     public void MasquerEchafaudage()
     {
@@ -309,7 +312,7 @@ public class Batiment : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Applique le modèle visuel correspondant au niveau d'amélioration visé.
     /// </summary>
     public void AppliquerVisuelNiveauVise()
     {
