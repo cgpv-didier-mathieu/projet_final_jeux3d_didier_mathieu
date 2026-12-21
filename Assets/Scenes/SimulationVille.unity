@@ -557,7 +557,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -637,7 +637,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: f22fe23903d22e047ab26edb0b30afee, type: 2}
   nomTexte: {fileID: 205523346}
   coutTexte: {fileID: 253236312}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &70841152
 GameObject:
   m_ObjectHideFlags: 0
@@ -788,13 +788,6 @@ GameObject:
   - component: {fileID: 75744364}
   - component: {fileID: 75744363}
   - component: {fileID: 75744365}
-  - component: {fileID: 75744366}
-  - component: {fileID: 75744367}
-  - component: {fileID: 75744368}
-  - component: {fileID: 75744369}
-  - component: {fileID: 75744370}
-  - component: {fileID: 75744371}
-  - component: {fileID: 75744372}
   - component: {fileID: 75744373}
   m_Layer: 0
   m_Name: GestionnaireJeu
@@ -841,12 +834,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 75744362}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -261.40524, y: -0.00001, z: -1692.1641}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 118788171}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &75744365
 MonoBehaviour:
@@ -863,113 +856,6 @@ MonoBehaviour:
   <Controles>k__BackingField: {fileID: 75744363}
   <CameraPrincipale>k__BackingField: {fileID: 1278546494}
   argentDepart: 2000
---- !u!114 &75744366
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75744362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e619d66a73adc2c4b8862942bc3d9604, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FabriquerBatiment
-  menuConstruction: {fileID: 282732439}
-  grille: {fileID: 940472343}
-  economie: {fileID: 75744368}
-  fabriquerRoute: {fileID: 75744370}
-  gestionnaireSons: {fileID: 1764182464}
---- !u!114 &75744367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75744362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b6f08e7252df9e4c853c11604a9f7cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ValidateurPlacement
-  materiauInvalide: {fileID: 2100000, guid: 85e7982e28d7d5242a901c971b0565b0, type: 2}
---- !u!114 &75744368
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75744362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d697085d202462346aae0af8bcc6fca3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GestionnaireEconomie
-  dureeCycle: 6
-  tauxImposition: 2
---- !u!114 &75744369
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75744362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e6fd4e0c242266419e96e24b8fca9ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GestionnaireTemps
---- !u!114 &75744370
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75744362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efcb123962a3c1a4681ebf895a3ef4b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FabriquerRoute
-  donneesRoute: {fileID: 11400000, guid: 804032f067720774abff2ea35c2c9c72, type: 2}
-  prefabCoin: {fileID: 1992658934268344398, guid: 549e6c94f73ea744390e2eca79df2bee, type: 3}
-  rotationBaseCoin: 270
-  grille: {fileID: 940472343}
-  menuConstruction: {fileID: 282732439}
-  panneauConfirmation: {fileID: 660580252}
-  texteCout: {fileID: 856816376}
-  gestionnaireSons: {fileID: 1764182464}
---- !u!114 &75744371
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75744362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04bb64fb77de3514baaa01ea36fcf9ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectionBatiment
-  fabriquerBatiment: {fileID: 75744366}
-  demolition: {fileID: 75744372}
---- !u!114 &75744372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 75744362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cb6a767df426664096157e3f3e145d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModeDemolition
-  fabriquerRoute: {fileID: 75744370}
-  fabriquerBatiment: {fileID: 75744366}
-  panneau: {fileID: 2081047336}
-  texteQuestion: {fileID: 1528811321}
-  indicateurMode: {fileID: 677775551}
 --- !u!114 &75744373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -983,7 +869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CycleJourNuit
   soleil: {fileID: 1814716827}
-  dureeCycle: 60
+  dureeCycle: 90
   angleDepart: 50
   intensiteMax: 1
 --- !u!1 &90228594
@@ -1539,6 +1425,85 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 118124586}
   m_CullTransparentMesh: 1
+--- !u!1 &118788170
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 118788171}
+  m_Layer: 0
+  m_Name: Gestionnaires
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &118788171
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 118788170}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 75744364}
+  - {fileID: 1488416469}
+  - {fileID: 121475951}
+  - {fileID: 1764182466}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &121475950
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 121475951}
+  - component: {fileID: 121475952}
+  m_Layer: 0
+  m_Name: GestionnaireTemps
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &121475951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121475950}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 118788171}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &121475952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121475950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6fd4e0c242266419e96e24b8fca9ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestionnaireTemps
 --- !u!1 &129151324
 GameObject:
   m_ObjectHideFlags: 0
@@ -1779,7 +1744,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -1859,7 +1824,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: eebc360440dda494095a5aa9c4b0c073, type: 2}
   nomTexte: {fileID: 90228596}
   coutTexte: {fileID: 1058467318}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &145051967
 GameObject:
   m_ObjectHideFlags: 0
@@ -3075,7 +3040,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -3155,7 +3120,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: 3f819fcd127d3ec44acfea8aacf23b94, type: 2}
   nomTexte: {fileID: 274548459}
   coutTexte: {fileID: 2083457977}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &215593923
 GameObject:
   m_ObjectHideFlags: 0
@@ -3389,6 +3354,139 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 253236310}
   m_CullTransparentMesh: 1
+--- !u!1 &268162980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 268162981}
+  - component: {fileID: 268162982}
+  m_Layer: 0
+  m_Name: ModeDemolition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &268162981
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 268162980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1088712250}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &268162982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 268162980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb6a767df426664096157e3f3e145d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModeDemolition
+  fabriquerRoute: {fileID: 274456931}
+  fabriquerBatiment: {fileID: 274456932}
+  panneau: {fileID: 2081047336}
+  texteQuestion: {fileID: 1528811321}
+  indicateurMode: {fileID: 677775551}
+--- !u!1 &274456928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 274456929}
+  - component: {fileID: 274456932}
+  - component: {fileID: 274456931}
+  - component: {fileID: 274456930}
+  m_Layer: 0
+  m_Name: SystemeConstruction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &274456929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274456928}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1821284540}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &274456930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274456928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6f08e7252df9e4c853c11604a9f7cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ValidateurPlacement
+  materiauInvalide: {fileID: 2100000, guid: 85e7982e28d7d5242a901c971b0565b0, type: 2}
+--- !u!114 &274456931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274456928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efcb123962a3c1a4681ebf895a3ef4b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FabriquerRoute
+  donneesRoute: {fileID: 11400000, guid: 804032f067720774abff2ea35c2c9c72, type: 2}
+  prefabCoin: {fileID: 1992658934268344398, guid: 549e6c94f73ea744390e2eca79df2bee, type: 3}
+  rotationBaseCoin: 270
+  grille: {fileID: 940472343}
+  menuConstruction: {fileID: 282732439}
+  panneauConfirmation: {fileID: 660580252}
+  texteCout: {fileID: 856816376}
+  gestionnaireSons: {fileID: 1764182464}
+--- !u!114 &274456932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274456928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e619d66a73adc2c4b8862942bc3d9604, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FabriquerBatiment
+  menuConstruction: {fileID: 282732439}
+  grille: {fileID: 940472343}
+  economie: {fileID: 1488416470}
+  fabriquerRoute: {fileID: 274456931}
+  gestionnaireSons: {fileID: 1764182464}
 --- !u!1 &274548457
 GameObject:
   m_ObjectHideFlags: 0
@@ -3652,8 +3750,8 @@ MonoBehaviour:
   panneauPrincipal: {fileID: 185135364}
   menuAide: {fileID: 1794992128}
   affichageGrille: {fileID: 129151325}
-  fabriquerBatiment: {fileID: 75744366}
-  modeDemolition: {fileID: 75744372}
+  fabriquerBatiment: {fileID: 274456932}
+  modeDemolition: {fileID: 268162982}
 --- !u!114 &282732440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3666,7 +3764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12cc749c86d56314884f03f9675c806c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PanneauAmelioration
-  selection: {fileID: 75744371}
+  selection: {fileID: 1681298392}
   panneau: {fileID: 1112056248}
   texteQuestion: {fileID: 1279059762}
   boutonOui: {fileID: 1491069338}
@@ -4758,7 +4856,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744370}
+      - m_Target: {fileID: 274456931}
         m_TargetAssemblyTypeName: FabriquerRoute, Assembly-CSharp
         m_MethodName: ConfirmerRoute
         m_Mode: 1
@@ -5197,7 +5295,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744372}
+      - m_Target: {fileID: 268162982}
         m_TargetAssemblyTypeName: ModeDemolition, Assembly-CSharp
         m_MethodName: Confirmer
         m_Mode: 1
@@ -5883,7 +5981,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -7769,7 +7867,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744372}
+      - m_Target: {fileID: 268162982}
         m_TargetAssemblyTypeName: ModeDemolition, Assembly-CSharp
         m_MethodName: Annuler
         m_Mode: 1
@@ -8093,7 +8191,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -8173,7 +8271,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: adc603c87408a0f4a903897ccd951e67, type: 2}
   nomTexte: {fileID: 1916089550}
   coutTexte: {fileID: 145051969}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &1009497036
 GameObject:
   m_ObjectHideFlags: 0
@@ -8405,7 +8503,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -8485,7 +8583,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: 5476d4681287c3244af45c7613f84a00, type: 2}
   nomTexte: {fileID: 1060791433}
   coutTexte: {fileID: 947854830}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &1034420878
 GameObject:
   m_ObjectHideFlags: 0
@@ -9277,7 +9375,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744370}
+      - m_Target: {fileID: 274456931}
         m_TargetAssemblyTypeName: FabriquerRoute, Assembly-CSharp
         m_MethodName: AnnulerRoute
         m_Mode: 1
@@ -9327,6 +9425,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1086959504}
   m_CullTransparentMesh: 1
+--- !u!1 &1088712249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1088712250}
+  m_Layer: 0
+  m_Name: Interaction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1088712250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088712249}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1681298391}
+  - {fileID: 268162981}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1102539478
 GameObject:
   m_ObjectHideFlags: 0
@@ -9799,7 +9930,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: 2c522e2ae2689d543b3f97034591c913, type: 2}
   nomTexte: {fileID: 319983636}
   coutTexte: {fileID: 150494692}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!114 &1118879348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9905,7 +10036,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -10186,13 +10317,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1127699465}
-        m_TargetAssemblyTypeName: BoutonBatiment, Assembly-CSharp
-        m_MethodName: Selectionner
-        m_Mode: 1
+      - m_Target: {fileID: 274456932}
+        m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
+        m_MethodName: AssignerBatimentPrefab
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: 4d277842188114a4eb0d6ad3d51e685d, type: 2}
+          m_ObjectArgumentAssemblyTypeName: DonneesBatiments, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -10266,7 +10397,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: 4d277842188114a4eb0d6ad3d51e685d, type: 2}
   nomTexte: {fileID: 1923006671}
   coutTexte: {fileID: 1261703726}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &1158879378
 GameObject:
   m_ObjectHideFlags: 0
@@ -12560,6 +12691,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1465335423}
   m_CullTransparentMesh: 1
+--- !u!1 &1488416468
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1488416469}
+  - component: {fileID: 1488416470}
+  m_Layer: 0
+  m_Name: GestionnaireEconomie
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1488416469
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1488416468}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 118788171}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1488416470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1488416468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d697085d202462346aae0af8bcc6fca3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestionnaireEconomie
+  dureeCycle: 6
+  tauxImposition: 2
 --- !u!1 &1491069337
 GameObject:
   m_ObjectHideFlags: 0
@@ -13238,7 +13415,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744370}
+      - m_Target: {fileID: 274456931}
         m_TargetAssemblyTypeName: FabriquerRoute, Assembly-CSharp
         m_MethodName: CommencerPlacement
         m_Mode: 1
@@ -13452,6 +13629,52 @@ MonoBehaviour:
   controles: {fileID: 75744363}
   volumeCamera: {fileID: 1968237930}
   cameraGeree: {fileID: 970903193}
+--- !u!1 &1681298390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1681298391}
+  - component: {fileID: 1681298392}
+  m_Layer: 0
+  m_Name: SelectionBatiment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1681298391
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681298390}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1088712250}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1681298392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681298390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04bb64fb77de3514baaa01ea36fcf9ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectionBatiment
+  fabriquerBatiment: {fileID: 274456932}
+  demolition: {fileID: 268162982}
 --- !u!1 &1683098841
 GameObject:
   m_ObjectHideFlags: 0
@@ -13923,12 +14146,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1764182463}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.35093, y: 0, z: -0.22826}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -261.05432, y: -0.00001, z: -1692.3923}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 118788171}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1794992128
 GameObject:
@@ -14205,7 +14428,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -14285,7 +14508,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: b593f70e24ef6b745a617bf12e2696c0, type: 2}
   nomTexte: {fileID: 1263855465}
   coutTexte: {fileID: 1158879380}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &1804094480
 GameObject:
   m_ObjectHideFlags: 0
@@ -14583,6 +14806,38 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1821284539
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1821284540}
+  m_Layer: 0
+  m_Name: Construction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1821284540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821284539}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 274456929}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1826248709
 GameObject:
   m_ObjectHideFlags: 0
@@ -14876,7 +15131,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744366}
+      - m_Target: {fileID: 274456932}
         m_TargetAssemblyTypeName: FabriquerBatiment, Assembly-CSharp
         m_MethodName: AssignerBatimentPrefab
         m_Mode: 2
@@ -14956,7 +15211,7 @@ MonoBehaviour:
   donneesBatiment: {fileID: 11400000, guid: c2b4c9e9e0fed69489ad6f897ef99cda, type: 2}
   nomTexte: {fileID: 2046752491}
   coutTexte: {fileID: 1981528226}
-  fabriquerBatiment: {fileID: 75744366}
+  fabriquerBatiment: {fileID: 0}
 --- !u!1 &1913886789
 GameObject:
   m_ObjectHideFlags: 0
@@ -16010,7 +16265,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 75744372}
+      - m_Target: {fileID: 268162982}
         m_TargetAssemblyTypeName: ModeDemolition, Assembly-CSharp
         m_MethodName: ActiverMode
         m_Mode: 1
@@ -16538,11 +16793,12 @@ SceneRoots:
   m_Roots:
   - {fileID: 1814716828}
   - {fileID: 184972910}
-  - {fileID: 75744364}
   - {fileID: 1804295293}
   - {fileID: 282732438}
   - {fileID: 731535322}
   - {fileID: 940472344}
   - {fileID: 129151328}
-  - {fileID: 1764182466}
   - {fileID: 641560558}
+  - {fileID: 118788171}
+  - {fileID: 1088712250}
+  - {fileID: 1821284540}

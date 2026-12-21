@@ -10,7 +10,7 @@ public class GestionnaireEconomie : MonoBehaviour
     public static GestionnaireEconomie Instance { get; private set; }
 
     [SerializeField, Tooltip("")]
-    private float dureeCycle = 10f;
+    private float dureeCycle = 6f;
 
     [SerializeField, Tooltip("")]
     private float tauxImposition = 2f;

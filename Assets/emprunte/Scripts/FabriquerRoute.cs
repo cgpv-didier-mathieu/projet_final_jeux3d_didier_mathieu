@@ -507,6 +507,8 @@ public class FabriquerRoute : MonoBehaviour
         ReinitialiserTrace();
 
         gestionnaireSons.JouerSonPlacement();
+
+        AnnulerModeRoute();
     }
 
     /// <summary>

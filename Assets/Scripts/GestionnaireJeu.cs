@@ -19,7 +19,7 @@ public class GestionnaireJeu : MonoBehaviour
     public Camera CameraPrincipale { get; private set; }
 
     [SerializeField, Tooltip("")]
-    private int argentDepart = 1000;
+    private int argentDepart = 2000;
 
     public int Argent { get; private set; }
 

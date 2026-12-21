@@ -13,7 +13,7 @@ public class LumiereMaison : MonoBehaviour
 
     private void Awake()
     {
-        cycle = FindFirstObjectByType<CycleJourNuit>();
+        cycle = FindAnyObjectByType<CycleJourNuit>();
     }
 
     private void OnEnable()
