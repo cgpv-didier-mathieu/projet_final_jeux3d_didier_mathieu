@@ -1,8 +1,10 @@
-
 using UnityEngine;
 
 namespace EtatsBatiment
 {
+    /// <summary>
+    /// Représente l'état d'un bâtiment pendant son amélioration.
+    /// </summary>
     public class EtatAmelioration : EtatBatiment
     {
         private bool visuelApplique;

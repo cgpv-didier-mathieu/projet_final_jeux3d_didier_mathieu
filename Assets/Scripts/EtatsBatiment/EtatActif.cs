@@ -1,7 +1,7 @@
 namespace EtatsBatiment
 {
     /// <summary>
-    /// État normal d'un bâtiment posé : il produit son revenu et attend une demande d'amélioration.
+    /// État normal d'un bâtiment posé. Il produit son revenu et attend une demande d'amélioration.
     /// </summary>
     public class EtatActif : EtatBatiment
     {
