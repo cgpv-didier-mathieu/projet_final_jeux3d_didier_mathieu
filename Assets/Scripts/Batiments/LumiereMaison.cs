@@ -1,8 +1,12 @@
 using UnityEngine;
 
+/// <summary>
+/// Gère l'activation de la lumière d'une maison selon le cycle jour et nuit.
+/// </summary>
 public class LumiereMaison : MonoBehaviour
 {
-    [SerializeField] private Light lumiere;
+    [SerializeField, Tooltip("Référence à la lumière de la maison.")]
+    private Light lumiere;
 
     private CycleJourNuit cycle;
 
@@ -26,6 +30,10 @@ public class LumiereMaison : MonoBehaviour
         cycle.ChangementJourNuit -= ReagirChangement;
     }
 
+    /// <summary>
+    /// Active ou désactive la lumière selon le moment de la journée.
+    /// </summary>
+    /// <param name="estNuit">Indique si la nuit est en cours.</param>
     private void ReagirChangement(bool estNuit)
     {
         lumiere.enabled = estNuit;
