@@ -14,50 +14,68 @@ using UnityEngine.EventSystems;
 /// </remarks>
 public class FabriquerBatiment : MonoBehaviour
 {
+    #region Événements
+
     /// <summary>
-    /// Inspiré de FabriquerRoute
+    /// 
     /// </summary>
+    /// <remarks>
+    /// Inspiré de FabriquerRoute.cs
+    /// </remarks>
     public event System.Action PlacementCommence;
 
-    [SerializeField, Tooltip("Interface du jeu.")]
-    private InterfaceJeu menuConstruction;
+    #endregion
 
-    [SerializeField, Tooltip("Grille de placement")]
-    private GrilleConstruction grille;
+    #region Paramètres
 
-    [SerializeField, Tooltip("Gestionnaire de l'économie de la ville.")]
-    private GestionnaireEconomie economie;
-
+    // Gestionnaires
     [SerializeField, Tooltip("Gestionnaire des routes.")]
     private FabriquerRoute fabriquerRoute;
 
-    [SerializeField, Tooltip("")] 
+    [SerializeField, Tooltip("")]
     private GestionnaireSons gestionnaireSons;
 
-    private DonneesBatiments donneesBatiment;
-
-    private GameObject batimentEnPlacement;
-
     private GestionnaireJeu gestionnaireJeu;
-
     private GestionnaireEconomie gestionnaireEconomie;
 
-    private bool placementValide;
+    // Interface
+    [SerializeField, Tooltip("Interface du jeu.")]
+    private InterfaceJeu menuConstruction;
 
-    private ValidateurPlacement validation;
+    // Grille
+    [SerializeField, Tooltip("Grille de placement")]
+    private GrilleConstruction grille;
 
     private Vector2Int casesOccupees;
 
+    // Données bâtiment
+    private DonneesBatiments donneesBatiment;
     private bool batimentUniqueConstruit = false;
+
+    // Placement en cours
+    private GameObject batimentEnPlacement;
+    private bool placementValide;
+    private ValidateurPlacement validation;
+
+    #endregion
+
+    #region Propriétés
 
     public bool EstEnPlacement => batimentEnPlacement != null;
 
+    #endregion
+
+    #region Cycle de vie Unity
 
     private void Start()
     {
         gestionnaireJeu = GestionnaireJeu.Instance;
         gestionnaireEconomie = GestionnaireEconomie.Instance;
     }
+
+    #endregion
+
+    #region Début du placement
 
     /// <summary>
     /// Choisit le bâtiment à construire et commence son placement.
@@ -107,24 +125,9 @@ public class FabriquerBatiment : MonoBehaviour
         actions["TournerBatiment"].performed += TournerBatiment;
     }
 
-    /// <summary>
-    /// Se désabonne des événements liés au placement du bâtiment.
-    /// </summary>
-    /// <remarks>
-    /// Auteur : Alexandre Ouellet.
-    /// Source : https://cours-alexandre-ouellet.github.io/jeux-3d/abc/placer-tour/
-    /// </remarks>
-    private void DesabonnerEvenements()
-    {
-        if (gestionnaireJeu.Controles == null)
-            return;
+    #endregion
 
-        InputActionAsset actions = gestionnaireJeu.Controles.actions;
-        actions["DeplacerSouris"].performed -= SuivreSouris;
-        actions["ClicGauche"].canceled -= PlacerBatiment;
-        actions["ClicDroit"].performed -= AnnulerPlacement;
-        actions["TournerBatiment"].performed -= TournerBatiment;
-    }
+    #region Déplacement et pose
 
     /// <summary>
     /// Déplace le bâtiment en cours de placement à la position de la souris sur la carte.
@@ -200,11 +203,22 @@ public class FabriquerBatiment : MonoBehaviour
         }
     }
 
-    private void SurUniqueDetruit(Batiment batiment)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="contexte"></param>
+    public void TournerBatiment(InputAction.CallbackContext contexte)
     {
-        batimentUniqueConstruit = false;
-        batiment.Detruit -= SurUniqueDetruit;
+        if (batimentEnPlacement == null)
+            return;
+
+        batimentEnPlacement.transform.Rotate(0f, 90f, 0f);
+        casesOccupees = new Vector2Int(casesOccupees.y, casesOccupees.x);
     }
+
+    #endregion
+
+    #region Annulation et désabonnement
 
     /// <summary>
     /// Détruit le bâtiment en cours de placement, s'il y en a un, et désélectionne le bouton du menu.
@@ -236,6 +250,43 @@ public class FabriquerBatiment : MonoBehaviour
     }
 
     /// <summary>
+    /// Se désabonne des événements liés au placement du bâtiment.
+    /// </summary>
+    /// <remarks>
+    /// Auteur : Alexandre Ouellet.
+    /// Source : https://cours-alexandre-ouellet.github.io/jeux-3d/abc/placer-tour/
+    /// </remarks>
+    private void DesabonnerEvenements()
+    {
+        if (gestionnaireJeu.Controles == null)
+            return;
+
+        InputActionAsset actions = gestionnaireJeu.Controles.actions;
+        actions["DeplacerSouris"].performed -= SuivreSouris;
+        actions["ClicGauche"].canceled -= PlacerBatiment;
+        actions["ClicDroit"].performed -= AnnulerPlacement;
+        actions["TournerBatiment"].performed -= TournerBatiment;
+    }
+
+    #endregion
+
+    #region Bâtiment unique
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="batiment"></param>
+    private void SurUniqueDetruit(Batiment batiment)
+    {
+        batimentUniqueConstruit = false;
+        batiment.Detruit -= SurUniqueDetruit;
+    }
+
+    #endregion
+
+    #region Interface utilisateur
+
+    /// <summary>
     /// Vérifie si la souris se trouve au-dessus d'un élément de l'interface.
     /// Cette fonction a été générée par IA, car les exemples trouvés en ligne étaient désuets et ne fonctionnaient pas.
     /// </summary>
@@ -255,16 +306,5 @@ public class FabriquerBatiment : MonoBehaviour
         return resultats.Count > 0;
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="contexte"></param>
-    public void TournerBatiment(InputAction.CallbackContext contexte)
-    {
-        if (batimentEnPlacement == null)
-            return;
-
-        batimentEnPlacement.transform.Rotate(0f, 90f, 0f);
-        casesOccupees = new Vector2Int(casesOccupees.y, casesOccupees.x);
-    }
+    #endregion
 }
