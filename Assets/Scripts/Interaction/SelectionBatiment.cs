@@ -2,20 +2,38 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Gère la sélection des bâtiments avec la souris et notifie les autres composants du bâtiment sélectionné.
+/// </summary>
 public class SelectionBatiment : MonoBehaviour
 {
+    #region Événements
+
+    /// <summary>
+    /// Déclenché lorsqu'un bâtiment est sélectionné.
+    /// </summary>
     public event Action<Batiment> BatimentSelectionne;
 
+    #endregion
+
+    #region Paramètres
+
+    // Gestionnaires
+    private GestionnaireJeu gestionnaireJeu;
+
+    // Modes qui bloquent la sélection
     [SerializeField, Tooltip("Sert à savoir si un placement est en cours et si la souris est sur l'interface.")]
     private FabriquerBatiment fabriquerBatiment;
 
-    [SerializeField, Tooltip("Mode démolition : la sélection est ignorée quand il est actif.")]
+    [SerializeField, Tooltip("Gestionnaire du mode démolition, qui bloque la sélection lorsqu'il est actif.")]
     private ModeDemolition demolition;
 
-    [SerializeField, Tooltip("Mode route : la sélection est ignorée quand il est actif.")]
+    [SerializeField, Tooltip("Gestionnaire des routes, qui bloque la sélection lorsqu'un placement de route est en cours")]
     private FabriquerRoute fabriquerRoute;
 
-    private GestionnaireJeu gestionnaireJeu;
+    #endregion
+
+    #region Cycle de vie Unity
 
     private void Start()
     {
@@ -29,6 +47,14 @@ public class SelectionBatiment : MonoBehaviour
             gestionnaireJeu.Controles.actions["ClicGauche"].canceled -= DetecterBatiment;
     }
 
+    #endregion
+
+    #region Sélection
+
+    /// <summary>
+    /// Détecte si un bâtiment placé se trouve sous la souris et déclenche l'événement de sélection.
+    /// </summary>
+    /// <param name="contexte">Contexte de l'action de clic gauche.</param>
     private void DetecterBatiment(InputAction.CallbackContext contexte)
     {
         if (fabriquerBatiment.EstEnPlacement)
@@ -53,4 +79,6 @@ public class SelectionBatiment : MonoBehaviour
                 BatimentSelectionne?.Invoke(batiment);
         }
     }
+
+    #endregion
 }

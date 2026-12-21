@@ -3,17 +3,23 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Mode démolition : le joueur clique sur un bâtiment ou une route et confirme sa destruction.
+/// Mode démolition. Le joueur clique sur un bâtiment ou une route et confirme sa destruction.
 /// Un indicateur visuel est affiché tant que le mode est actif.
 /// </summary>
 public class ModeDemolition : MonoBehaviour
 {
+    #region Paramètres
+
+    // Gestionnaires
     [SerializeField, Tooltip("Gestionnaire des routes.")]
     private FabriquerRoute fabriquerRoute;
 
     [SerializeField, Tooltip("Gestionnaire des bâtiments (sert à ignorer les clics sur l'UI).")]
     private FabriquerBatiment fabriquerBatiment;
 
+    private GestionnaireJeu gestionnaireJeu;
+
+    // Interface
     [SerializeField, Tooltip("Panneau de confirmation.")]
     private GameObject panneau;
 
@@ -23,12 +29,22 @@ public class ModeDemolition : MonoBehaviour
     [SerializeField, Tooltip("Filtre rouge et texte affichés pendant le mode démolition.")]
     private GameObject indicateurMode;
 
-    private GestionnaireJeu gestionnaireJeu;
-
+    // Cible de démolition
     private Batiment batimentCible;
     private int groupeRouteCible;
 
+    #endregion
+
+    #region Propriétés
+
+    /// <summary>
+    /// Indique si le mode démolition est actuellement actif.
+    /// </summary>
     public bool ModeActif { get; private set; }
+
+    #endregion
+
+    #region Cycle de vie Unity
 
     private void Start()
     {
@@ -61,7 +77,13 @@ public class ModeDemolition : MonoBehaviour
         }
     }
 
-    /// <summary>Appelé par le bouton « Démolition ».</summary>
+    #endregion
+
+    #region Activation du mode
+
+    /// <summary>
+    /// Appelé par le bouton « Démolition ».
+    /// </summary>
     public void ActiverMode()
     {
         fabriquerRoute.AnnulerModeRoute();
@@ -71,7 +93,9 @@ public class ModeDemolition : MonoBehaviour
         indicateurMode.SetActive(true);
     }
 
-    /// <summary>Quitte le mode démolition, ferme le panneau et cache l'indicateur.</summary>
+    /// <summary>
+    /// Quitte le mode démolition, ferme le panneau et cache l'indicateur.
+    /// </summary>
     public void DesactiverMode()
     {
         ModeActif = false;
@@ -98,9 +122,14 @@ public class ModeDemolition : MonoBehaviour
         DesactiverMode();
     }
 
+    #endregion
+
+    #region Sélection de la cible
+
     /// <summary>
     /// Cherche un bâtiment, puis une route, sous la souris et demande confirmation.
-    /// Avec IA...
+    /// Méthode partiellement générée par : Anthropic. (2026). Claude Sonnet 5.5 (décembre 2026) [Modèle massif
+    /// de langage]. https://claude.ai
     /// </summary>
     private void DetecterCible(InputAction.CallbackContext contexte)
     {
@@ -146,7 +175,22 @@ public class ModeDemolition : MonoBehaviour
         }
     }
 
-    /// <summary>Appelé par le bouton « Oui ».</summary>
+    /// <summary>
+    /// Réinitialise la cible de démolition en supprimant toute sélection actuelle.
+    /// </summary>
+    private void ReinitialiserCible()
+    {
+        batimentCible = null;
+        groupeRouteCible = 0;
+    }
+
+    #endregion
+
+    #region Confirmation
+
+    /// <summary>
+    /// Appelé par le bouton « Oui ».
+    /// </summary>
     public void Confirmer()
     {
         if (batimentCible != null)
@@ -158,16 +202,14 @@ public class ModeDemolition : MonoBehaviour
         panneau.SetActive(false);
     }
 
-    /// <summary>Appelé par le bouton « Non ».</summary>
+    /// <summary>
+    /// Appelé par le bouton « Non ».
+    /// </summary>
     public void Annuler()
     {
         ReinitialiserCible();
         panneau.SetActive(false);
     }
 
-    private void ReinitialiserCible()
-    {
-        batimentCible = null;
-        groupeRouteCible = 0;
-    }
+    #endregion
 }

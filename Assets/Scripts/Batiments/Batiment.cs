@@ -58,16 +58,44 @@ public class Batiment : MonoBehaviour
     #region Propriétés
 
     // Données bâtiment
+
+    /// <summary>
+    /// Nom du bâtiment provenant de ses données.
+    /// </summary>
     public string NomBatiment => donnees.Nom;
 
     // État
+
+    /// <summary>
+    /// Indique si le bâtiment a été placé sur la grille.
+    /// </summary>
     public bool EstPlace { get; private set; }
 
     // Amélioration
+
+    /// <summary>
+    /// Niveau actuel d'amélioration du bâtiment.
+    /// </summary>
     public int Niveau { get; private set; } = 1;
+
+    /// <summary>
+    /// Indique si une demande d'amélioration est en cours.
+    /// </summary>
     public bool AmeliorationDemandee { get; private set; }
+
+    /// <summary>
+    /// Données du niveau d'amélioration visé.
+    /// </summary>
     public NiveauBatiment NiveauVise { get; private set; }
+
+    /// <summary>
+    /// Temps écoulé depuis le début de l'amélioration.
+    /// </summary>
     public float TempsAmelioration { get; set; }
+
+    /// <summary>
+    /// Indique si le bâtiment peut être amélioré.
+    /// </summary>
     public bool PeutEtreAmeliore => EstPlace && !AmeliorationDemandee && Niveau - 1 < donnees.Ameliorations.Length;
 
     #endregion

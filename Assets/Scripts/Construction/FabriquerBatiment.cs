@@ -61,6 +61,9 @@ public class FabriquerBatiment : MonoBehaviour
 
     #region Propriétés
 
+    /// <summary>
+    /// Indique si un bâtiment est actuellement en cours de placement.
+    /// </summary>
     public bool EstEnPlacement => batimentEnPlacement != null;
 
     #endregion

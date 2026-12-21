@@ -7,9 +7,15 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class GestionnaireSons : MonoBehaviour
 {
-    [SerializeField] private AudioSource sourceSon;
-    [SerializeField] private AudioClip sonPlacement;
+    [SerializeField, Tooltip("Source audio utilisée pour jouer les sons.")]
+    private AudioSource sourceSon;
 
+    [SerializeField, Tooltip("Son joué lors du placement d'un bâtiment ou d'une route.")] 
+    private AudioClip sonPlacement;
+
+    /// <summary>
+    /// Joue le son associé au placement d'un bâtiment ou d'une route.
+    /// </summary>
     public void JouerSonPlacement()
     {
         sourceSon.PlayOneShot(sonPlacement);

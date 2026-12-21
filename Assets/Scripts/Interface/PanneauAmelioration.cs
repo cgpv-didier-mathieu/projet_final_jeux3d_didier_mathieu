@@ -2,6 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Gère l'affichage du panneau d'amélioration et la confirmation de l'amélioration d'un bâtiment sélectionné.
+/// </summary>
 public class PanneauAmelioration : MonoBehaviour
 {
     [SerializeField, Tooltip("Source des bâtiments sélectionnés.")]
@@ -16,7 +19,7 @@ public class PanneauAmelioration : MonoBehaviour
     [SerializeField, Tooltip("Bouton Oui, désactivé si l'amélioration est impossible.")]
     private Button boutonOui;
 
-    [SerializeField, Tooltip("")]
+    [SerializeField, Tooltip("Gestionnaire des routes, utilisé pour fermer le panneau lorsqu'un placement de route commence.")]
     private FabriquerRoute fabriquerRoute;
 
     private Batiment batimentSelectionne;
@@ -37,6 +40,10 @@ public class PanneauAmelioration : MonoBehaviour
             fabriquerRoute.PlacementCommence -= Fermer;
     }
 
+    /// <summary>
+    /// Affiche les informations du bâtiment sélectionné et vérifie si son amélioration est possible.
+    /// </summary>
+    /// <param name="batiment">Bâtiment sélectionné à améliorer.</param>
     private void Afficher(Batiment batiment)
     {
         batimentSelectionne = batiment;
@@ -61,6 +68,9 @@ public class PanneauAmelioration : MonoBehaviour
         panneau.SetActive(true);
     }
 
+    /// <summary>
+    /// Confirme la demande d'amélioration du bâtiment sélectionné et ferme le panneau.
+    /// </summary>
     public void Confirmer()
     {
         if (batimentSelectionne != null)
@@ -69,6 +79,9 @@ public class PanneauAmelioration : MonoBehaviour
         Fermer();
     }
 
+    /// <summary>
+    /// Ferme le panneau d'amélioration et réinitialise le bâtiment sélectionné.
+    /// </summary>
     public void Fermer()
     {
         panneau.SetActive(false);
