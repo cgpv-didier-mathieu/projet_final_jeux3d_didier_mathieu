@@ -11,9 +11,21 @@ using EtatsBatiment;
 /// </remarks>
 public class Batiment : MonoBehaviour
 {
+    #region Événements
+
+    /// <summary>
+    /// 
+    /// </summary>
     public event Action<Batiment> NiveauModifie;
 
+    /// <summary>
+    /// 
+    /// </summary>
     public event Action<Batiment> Detruit;
+
+    #endregion
+
+    #region Paramètres
 
     [SerializeField, Tooltip("")]
     private Animator animatorEchafaudage;
@@ -38,6 +50,10 @@ public class Batiment : MonoBehaviour
 
     private GameObject visuelActuel;
 
+    #endregion
+
+    #region Propriétés
+
     public int Niveau { get; private set; } = 1;
 
     public bool EstPlace { get; private set; }
@@ -51,6 +67,10 @@ public class Batiment : MonoBehaviour
     public string NomBatiment => donnees.Nom;
 
     public bool PeutEtreAmeliore => EstPlace && !AmeliorationDemandee && Niveau - 1 < donnees.Ameliorations.Length;
+
+    #endregion
+
+    #region Cycle de vie Unity
 
     private void Awake()
     {
@@ -74,6 +94,10 @@ public class Batiment : MonoBehaviour
             etatActuel.OnEntrer(this);
         }
     }
+
+    #endregion
+
+    #region Grille et dimensions
 
     /// <summary>
     /// Initialise les dimensions du bâtiment en calculant le nombre de cases qu'il occupe.
@@ -133,6 +157,14 @@ public class Batiment : MonoBehaviour
         return new Vector2Int(largeurCases, profondeurCases);
     }
 
+    #endregion
+
+    #region Données et placement
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="donnees"></param>
     public void AssignerDonnees(DonneesBatiments donnees)
     {
         this.donnees = donnees;
@@ -140,11 +172,22 @@ public class Batiment : MonoBehaviour
         habitantsActuels = donnees.NouveauxHabitants;
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     public void Placer()
     {
         EstPlace = true;
     }
 
+    #endregion
+
+    #region Amélioration
+    
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
     public NiveauBatiment ObtenirProchainNiveau()
     {
         if (Niveau - 1 >= donnees.Ameliorations.Length)
@@ -153,6 +196,10 @@ public class Batiment : MonoBehaviour
         return donnees.Ameliorations[Niveau - 1];
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
     public bool Ameliorer()
     {
         if (!PeutEtreAmeliore)
@@ -170,6 +217,36 @@ public class Batiment : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public void AppliquerNiveauVise()
+    {
+        if (NiveauVise == null)
+            return;
+
+        revenuSuspendu = false;
+
+        GestionnaireJeu.Instance.AjouterHabitants(NiveauVise.NouveauxHabitants - habitantsActuels);
+
+        revenuActuel = NiveauVise.RevenuParCycle;
+        habitantsActuels = NiveauVise.NouveauxHabitants;
+        GestionnaireEconomie.Instance.AjouterRevenu(revenuActuel);
+
+        Niveau++;
+        NiveauVise = null;
+        AmeliorationDemandee = false;
+
+        NiveauModifie?.Invoke(this);
+    }
+
+    #endregion
+
+    #region Revenu et destruction
+
+    /// <summary>
+    /// 
+    /// </summary>
     public void SuspendreRevenu()
     {
         GestionnaireEconomie.Instance.AjouterRevenu(-revenuActuel);
@@ -187,27 +264,10 @@ public class Batiment : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void AppliquerNiveauVise()
-    {
-        if (NiveauVise == null)
-            return;
-
-        revenuSuspendu = false;
-
-        // Les habitants du niveau visé sont un total : on ajoute seulement la différence.
-        GestionnaireJeu.Instance.AjouterHabitants(NiveauVise.NouveauxHabitants - habitantsActuels);
-
-        revenuActuel = NiveauVise.RevenuParCycle;
-        habitantsActuels = NiveauVise.NouveauxHabitants;
-        GestionnaireEconomie.Instance.AjouterRevenu(revenuActuel);
-
-        Niveau++;
-        NiveauVise = null;
-        AmeliorationDemandee = false;
-
-        NiveauModifie?.Invoke(this);
-    }
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="niveau"></param>
     private void AppliquerApparence(NiveauBatiment niveau)
     {
         if (niveau.PrefabVisuel == null)
@@ -224,18 +284,31 @@ public class Batiment : MonoBehaviour
         visuelActuel = Instantiate(niveau.PrefabVisuel, transform);
     }
 
+    #endregion
+
+    #region Visuels
+
+    /// <summary>
+    /// 
+    /// </summary>
     public void AfficherEchafaudage()
     {
         if (animatorEchafaudage != null)
             animatorEchafaudage.SetBool("EnAmelioration", true);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     public void MasquerEchafaudage()
     {
         if (animatorEchafaudage != null)
             animatorEchafaudage.SetBool("EnAmelioration", false);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     public void AppliquerVisuelNiveauVise()
     {
         if (NiveauVise == null)
@@ -243,4 +316,6 @@ public class Batiment : MonoBehaviour
 
         AppliquerApparence(NiveauVise);
     }
+
+    #endregion
 }
