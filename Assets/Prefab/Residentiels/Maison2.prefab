@@ -921,6 +921,7 @@ GameObject:
   - component: {fileID: 2017390721260920164}
   - component: {fileID: 3326413448326537178}
   - component: {fileID: 2214513121264373830}
+  - component: {fileID: -5757377481900144403}
   m_Layer: 6
   m_Name: Maison2
   m_TagString: Batiment
@@ -1021,6 +1022,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ValidateurPlacement
   materiauInvalide: {fileID: 2100000, guid: 85e7982e28d7d5242a901c971b0565b0, type: 2}
+--- !u!114 &-5757377481900144403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3734039889431634943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 626c56de39bf30640821b15a8bb1fc06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LumiereMaison
+  lumiere: {fileID: 8373270811698148270}
 --- !u!1 &3852709833815731263
 GameObject:
   m_ObjectHideFlags: 0

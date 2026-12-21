@@ -258,6 +258,7 @@ GameObject:
   - component: {fileID: 6700277669094639752}
   - component: {fileID: 6242766192873600573}
   - component: {fileID: 6142850031393803130}
+  - component: {fileID: 684293802041037189}
   m_Layer: 6
   m_Name: Ecole
   m_TagString: Batiment
@@ -357,3 +358,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Batiment
   animatorEchafaudage: {fileID: 0}
   modeleInitial: {fileID: 0}
+--- !u!114 &684293802041037189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5303159617024252847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 626c56de39bf30640821b15a8bb1fc06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LumiereMaison
+  lumiere: {fileID: 8158337105298687189}

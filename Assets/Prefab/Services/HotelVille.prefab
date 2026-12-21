@@ -109,6 +109,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 737110b91d1d1df4cb3b253473a3b92d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Batiment
+  animatorEchafaudage: {fileID: 0}
+  modeleInitial: {fileID: 0}
 --- !u!1001 &5144259465857993325
 PrefabInstance:
   m_ObjectHideFlags: 0

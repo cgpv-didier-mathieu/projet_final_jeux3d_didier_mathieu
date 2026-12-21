@@ -54,7 +54,10 @@ public class Batiment : MonoBehaviour
 
     private void Awake()
     {
-        renderersNiveau1 = modeleInitial.GetComponentsInChildren<Renderer>(true);
+        if (modeleInitial != null)
+            renderersNiveau1 = modeleInitial.GetComponentsInChildren<Renderer>(true);
+        else
+            renderersNiveau1 = new Renderer[0]; 
 
         etatActuel = new EtatConstruction();
         etatActuel.OnEntrer(this);
@@ -223,12 +226,14 @@ public class Batiment : MonoBehaviour
 
     public void AfficherEchafaudage()
     {
-        animatorEchafaudage.SetBool("EnAmelioration", true);
+        if (animatorEchafaudage != null)
+            animatorEchafaudage.SetBool("EnAmelioration", true);
     }
 
     public void MasquerEchafaudage()
     {
-        animatorEchafaudage.SetBool("EnAmelioration", false);
+        if (animatorEchafaudage != null)
+            animatorEchafaudage.SetBool("EnAmelioration", false);
     }
 
     public void AppliquerVisuelNiveauVise()
