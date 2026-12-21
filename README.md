@@ -52,3 +52,9 @@ Quartier Zéro est un jeu de construction de ville réalisé avec Unity et C# da
 
 Didier Mathieu  
 Cégep de Victoriaville – Jeux 3D
+
+## Sources et crédits
+
+- **Image du menu principal** : générée avec [ChatGPT](https://chatgpt.com/).
+- **Effet sonore de construction** : [La Sonothèque – Brouette de calcaire renversée](https://lasonotheque.org/brouette-de-calcaire-renversee-s1634.html).
+- **Musique du jeu** : générée avec [Soundza Music Generator](https://soundza.com/tools/music-generator).
