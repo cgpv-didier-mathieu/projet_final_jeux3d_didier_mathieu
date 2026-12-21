@@ -5,12 +5,13 @@ Quartier Zéro est un jeu de construction de ville réalisé avec Unity et C# da
 ## Fonctionnalités
 
 - Construire des bâtiments résidentiels, commerciaux et de services.
-- Construire des routes.
-- Améliorer certains bâtiments.
+- Construire des routes en traçant des chemins sur la carte.
+- Améliorer certains bâtiments pour augmenter leur statistiques.
 - Gérer l'argent, les revenus et la population.
-- Modifier le taux d'imposition.
+- Modifier le taux d'imposition pour influencer les revenus de la ville.
 - Démolir des bâtiments et des routes.
-- Profiter d'un cycle jour et nuit.
+- Profiter d'un cycle jour et nuit avec éclairage dynamique.
+- Utiliser une grille pour faciliter le placement et valider les constructions.
 
 ## Commandes
 
@@ -21,11 +22,14 @@ Quartier Zéro est un jeu de construction de ville réalisé avec Unity et C# da
 | Incliner la caméra        | X, Z                 |
 | Zoomer / dézoomer         | Molette de la souris |
 | Placer un bâtiment        | Clic gauche          |
+| Sélectionner un bâtiment  | Clic gauche          |
 | Annuler une action        | Clic droit           |
 | Faire pivoter un bâtiment | R                    |
 | Afficher l'aide           | H                    |
 
-Pour construire une route, maintenir le clic gauche et déplacer la souris.
+**Construction des routes :** maintenir le clic gauche et déplacer la souris pour tracer une route. Relâcher le bouton pour afficher la confirmation de construction.
+
+**Démolition :** activer le mode démolition avec le bouton prévu dans l'interface, sélectionner un bâtiment ou une route, puis confirmer sa destruction.
 
 ## Lancer le projet
 
