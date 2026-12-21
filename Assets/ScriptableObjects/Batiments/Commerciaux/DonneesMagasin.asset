@@ -9,10 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ce9f55cb11b4f84bacf1c4a7a8080b3, type: 3}
+  m_Script: {fileID: 11500000, guid: 8acafc8cf73b1b6469ea1651e665f8e3, type: 3}
   m_Name: DonneesMagasin
   m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
   <Nom>k__BackingField: Magasin
   <Cout>k__BackingField: 600
   <RevenuParCycle>k__BackingField: 150
+  <NouveauxHabitants>k__BackingField: 0
+  <EstUnique>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: 530961838754208026, guid: f1af28f5cc0a86546892025f2d9dfff7, type: 3}
+  <Ameliorations>k__BackingField: []

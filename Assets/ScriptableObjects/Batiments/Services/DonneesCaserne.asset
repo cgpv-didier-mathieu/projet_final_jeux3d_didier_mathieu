@@ -9,11 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ce9f55cb11b4f84bacf1c4a7a8080b3, type: 3}
+  m_Script: {fileID: 11500000, guid: 8acafc8cf73b1b6469ea1651e665f8e3, type: 3}
   m_Name: DonneesCaserne
   m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
   <Nom>k__BackingField: Caserne
   <Cout>k__BackingField: 800
   <RevenuParCycle>k__BackingField: 100
   <NouveauxHabitants>k__BackingField: 0
+  <EstUnique>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: 2703043012197707953, guid: 36406f4e1022de444ba6ee869e5067c4, type: 3}
+  <Ameliorations>k__BackingField: []
