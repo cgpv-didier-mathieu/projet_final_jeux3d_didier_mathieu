@@ -27,45 +27,47 @@ public class Batiment : MonoBehaviour
 
     #region Paramètres
 
+    // Références visuelles
     [SerializeField, Tooltip("")]
     private Animator animatorEchafaudage;
 
     [SerializeField, Tooltip("")]
     private Transform modeleInitial;
 
+    private Renderer[] renderersNiveau1;
+    private GameObject visuelActuel;
+
+    // Grille
     private GrilleConstruction grille;
     private int largeurCases;
     private int profondeurCases;
 
+    // Données bâtiment
     private DonneesBatiments donnees;
 
+    // Revenu et habitants
     private int revenuActuel;
     private int habitantsActuels;
-
     private bool revenuSuspendu;
 
+    // État
     private EtatBatiment etatActuel;
-
-    private Renderer[] renderersNiveau1;
-
-    private GameObject visuelActuel;
 
     #endregion
 
     #region Propriétés
 
-    public int Niveau { get; private set; } = 1;
-
-    public bool EstPlace { get; private set; }
-
-    public bool AmeliorationDemandee { get; private set; }
-
-    public NiveauBatiment NiveauVise { get; private set; }
-
-    public float TempsAmelioration { get; set; }
-
+    // Données bâtiment
     public string NomBatiment => donnees.Nom;
 
+    // État
+    public bool EstPlace { get; private set; }
+
+    // Amélioration
+    public int Niveau { get; private set; } = 1;
+    public bool AmeliorationDemandee { get; private set; }
+    public NiveauBatiment NiveauVise { get; private set; }
+    public float TempsAmelioration { get; set; }
     public bool PeutEtreAmeliore => EstPlace && !AmeliorationDemandee && Niveau - 1 < donnees.Ameliorations.Length;
 
     #endregion
