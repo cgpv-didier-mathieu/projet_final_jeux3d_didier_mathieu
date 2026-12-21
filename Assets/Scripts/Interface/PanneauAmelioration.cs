@@ -16,11 +16,15 @@ public class PanneauAmelioration : MonoBehaviour
     [SerializeField, Tooltip("Bouton Oui, désactivé si l'amélioration est impossible.")]
     private Button boutonOui;
 
+    [SerializeField, Tooltip("")]
+    private FabriquerRoute fabriquerRoute;
+
     private Batiment batimentSelectionne;
 
     private void Start()
     {
         selection.BatimentSelectionne += Afficher;
+        fabriquerRoute.PlacementCommence += Fermer;
         panneau.SetActive(false);
     }
 
@@ -28,6 +32,9 @@ public class PanneauAmelioration : MonoBehaviour
     {
         if (selection != null)
             selection.BatimentSelectionne -= Afficher;
+
+        if (fabriquerRoute != null)
+            fabriquerRoute.PlacementCommence -= Fermer;
     }
 
     private void Afficher(Batiment batiment)

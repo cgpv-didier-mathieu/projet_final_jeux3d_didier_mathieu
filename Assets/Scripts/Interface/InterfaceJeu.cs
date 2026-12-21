@@ -19,6 +19,9 @@ public class InterfaceJeu : MonoBehaviour
     [SerializeField, Tooltip("Gestionnaire du placement des bâtiments.")]
     private FabriquerBatiment fabriquerBatiment;
 
+    [SerializeField, Tooltip("Gestionnaire des routes.")]
+    private FabriquerRoute fabriquerRoute;
+
     [SerializeField, Tooltip("Mode démolition.")]
     private ModeDemolition modeDemolition;
 
@@ -60,6 +63,9 @@ public class InterfaceJeu : MonoBehaviour
     public void Retour()
     {
         fabriquerBatiment.AnnulerPlacementEnCours();
+
+        if (fabriquerRoute != null)
+            fabriquerRoute.AnnulerModeRoute();
 
         if (modeDemolition != null)
             modeDemolition.DesactiverMode();

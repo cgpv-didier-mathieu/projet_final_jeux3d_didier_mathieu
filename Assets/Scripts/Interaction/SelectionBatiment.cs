@@ -12,6 +12,9 @@ public class SelectionBatiment : MonoBehaviour
     [SerializeField, Tooltip("Mode démolition : la sélection est ignorée quand il est actif.")]
     private ModeDemolition demolition;
 
+    [SerializeField, Tooltip("Mode route : la sélection est ignorée quand il est actif.")]
+    private FabriquerRoute fabriquerRoute;
+
     private GestionnaireJeu gestionnaireJeu;
 
     private void Start()
@@ -32,6 +35,9 @@ public class SelectionBatiment : MonoBehaviour
             return;
 
         if (demolition != null && demolition.ModeActif)
+            return;
+
+        if (fabriquerRoute != null && fabriquerRoute.ModeRouteActif)
             return;
 
         if (fabriquerBatiment.SourisSurUI())

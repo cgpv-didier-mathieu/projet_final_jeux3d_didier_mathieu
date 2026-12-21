@@ -3751,6 +3751,7 @@ MonoBehaviour:
   menuAide: {fileID: 1794992128}
   affichageGrille: {fileID: 129151325}
   fabriquerBatiment: {fileID: 274456932}
+  fabriquerRoute: {fileID: 274456931}
   modeDemolition: {fileID: 268162982}
 --- !u!114 &282732440
 MonoBehaviour:
@@ -3768,6 +3769,7 @@ MonoBehaviour:
   panneau: {fileID: 1112056248}
   texteQuestion: {fileID: 1279059762}
   boutonOui: {fileID: 1491069338}
+  fabriquerRoute: {fileID: 274456931}
 --- !u!1 &288837106
 GameObject:
   m_ObjectHideFlags: 0
@@ -13675,6 +13677,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SelectionBatiment
   fabriquerBatiment: {fileID: 274456932}
   demolition: {fileID: 268162982}
+  fabriquerRoute: {fileID: 274456931}
 --- !u!1 &1683098841
 GameObject:
   m_ObjectHideFlags: 0
