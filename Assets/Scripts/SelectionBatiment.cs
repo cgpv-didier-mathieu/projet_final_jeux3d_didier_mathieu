@@ -17,13 +17,13 @@ public class SelectionBatiment : MonoBehaviour
     private void Start()
     {
         gestionnaireJeu = GestionnaireJeu.Instance;
-        gestionnaireJeu.Controles.actions["ClicGauche"].performed += DetecterBatiment;
+        gestionnaireJeu.Controles.actions["ClicGauche"].canceled += DetecterBatiment;
     }
 
     private void OnDestroy()
     {
         if (gestionnaireJeu != null && gestionnaireJeu.Controles != null)
-            gestionnaireJeu.Controles.actions["ClicGauche"].performed -= DetecterBatiment;
+            gestionnaireJeu.Controles.actions["ClicGauche"].canceled -= DetecterBatiment;
     }
 
     private void DetecterBatiment(InputAction.CallbackContext contexte)

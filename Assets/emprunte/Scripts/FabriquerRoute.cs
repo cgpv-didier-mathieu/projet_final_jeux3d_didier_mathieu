@@ -294,43 +294,38 @@ public class FabriquerRoute : MonoBehaviour
 
         if (prefabCoin == null)
         {
-            Debug.LogWarning("Le prefab de coin n'est pas assigné.");
             return;
         }
 
         // La première direction doit être connue.
         if (premierPas == Vector2Int.zero)
         {
-            Debug.LogWarning("Impossible de fermer la boucle : direction initiale inconnue.");
             return;
         }
 
         // Direction du dernier segment vers la première case.
         Vector2Int directionRetour = pas * -1;
 
-        // Les deux directions doivent former un angle droit.
         int produitScalaire =
             premierPas.x * directionRetour.x +
             premierPas.y * directionRetour.y;
 
-        if (produitScalaire != 0)
-        {
-            Debug.LogWarning("Impossible de fermer la boucle : les directions ne forment pas un angle droit.");
-            return;
-        }
-
         // Transforme la dernière route en coin si nécessaire.
         MettreAJourDerniereRoute(pas);
 
-        // Récupère la première route.
-        GameObject ancienneRoute = routesApercus[premieresCoordonnees];
+        // Directions alignées : la première route reste droite, la boucle est fermée.
+        if (produitScalaire != 0)
+        {
+            boucleFermee = true;
+            return;
+        }
 
+        // Directions à angle droit : la première route devient un coin.
+        GameObject ancienneRoute = routesApercus[premieresCoordonnees];
         Vector3 positionPremiereRoute = ancienneRoute.transform.position;
 
-        // Détruit l'ancienne route droite.
         Destroy(ancienneRoute);
 
-        // Crée le coin avec les deux directions qui doivent se rejoindre.
         Quaternion rotationPremierCoin =
             ObtenirRotationCoin(directionRetour, premierPas);
 
@@ -340,16 +335,10 @@ public class FabriquerRoute : MonoBehaviour
             rotationPremierCoin);
 
         routesApercus[premieresCoordonnees] = premierCoin;
-
         directionsApercus[premieresCoordonnees] = Vector2Int.zero;
-
         coinsApercus.Add(premieresCoordonnees);
 
         boucleFermee = true;
-
-        Debug.Log(
-            "Boucle de route fermée. Direction initiale : " +
-            premierPas + " | Direction retour : " + directionRetour);
     }
 
     /// <summary>
@@ -386,10 +375,9 @@ public class FabriquerRoute : MonoBehaviour
         if (!gestionnaireJeu.PeutPayer(
             coutTrace + donneesRoute.Cout))
         {
-            Debug.LogWarning("Pas assez d'argent pour construire cette route.");
             return false;
         }
-
+        
         // Mémorise la première case du tracé.
         if (!possedeDerniereCase)
         {
@@ -486,7 +474,6 @@ public class FabriquerRoute : MonoBehaviour
 
         if (!gestionnaireJeu.PeutPayer(coutTrace))
         {
-            Debug.LogWarning("Pas assez d'argent pour confirmer la route.");
             return;
         }
 
