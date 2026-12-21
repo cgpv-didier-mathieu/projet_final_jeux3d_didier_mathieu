@@ -1,8 +1,14 @@
+// ============================================================
+// SOURCE : Code entièrement généré par : Anthropic. (2026). Claude (version Sonnet 5.5, 20 décembre 2026) [Modèle massif de langage]. 
+// Lien : https://claude.ai
+// Date    : 2026-12-20
+// Modifications : aucune
+// Utilisation dans mon projet : Fait tourner ma source de lumière pour faire jour/nuit.
+// ============================================================
+
 using System;
 using System.Collections;
 using UnityEngine;
-
-// claude
 
 public class CycleJourNuit : MonoBehaviour
 {
