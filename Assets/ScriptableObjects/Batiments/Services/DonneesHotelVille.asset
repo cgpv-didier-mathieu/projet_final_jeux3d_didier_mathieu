@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8acafc8cf73b1b6469ea1651e665f8e3, type: 3}
   m_Name: DonneesHotelVille
   m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
-  <Nom>k__BackingField: Hotel de ville
+  <Nom>k__BackingField: "H\xF4tel de ville"
   <Cout>k__BackingField: 1000
   <RevenuParCycle>k__BackingField: 150
   <NouveauxHabitants>k__BackingField: 0

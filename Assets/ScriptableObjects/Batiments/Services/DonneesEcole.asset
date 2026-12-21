@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8acafc8cf73b1b6469ea1651e665f8e3, type: 3}
   m_Name: DonneesEcole
   m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
-  <Nom>k__BackingField: Ecole
+  <Nom>k__BackingField: "\xC9cole"
   <Cout>k__BackingField: 500
   <RevenuParCycle>k__BackingField: 75
   <NouveauxHabitants>k__BackingField: 0

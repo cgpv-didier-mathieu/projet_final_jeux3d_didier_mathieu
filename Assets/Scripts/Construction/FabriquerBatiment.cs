@@ -17,7 +17,7 @@ public class FabriquerBatiment : MonoBehaviour
     #region Événements
 
     /// <summary>
-    /// 
+    /// Déclenché lorsqu'un placement de bâtiment commence.
     /// </summary>
     /// <remarks>
     /// Inspiré de FabriquerRoute.cs
@@ -32,7 +32,7 @@ public class FabriquerBatiment : MonoBehaviour
     [SerializeField, Tooltip("Gestionnaire des routes.")]
     private FabriquerRoute fabriquerRoute;
 
-    [SerializeField, Tooltip("")]
+    [SerializeField, Tooltip("Gestionnaire des sons.")]
     private GestionnaireSons gestionnaireSons;
 
     private GestionnaireJeu gestionnaireJeu;
@@ -207,9 +207,9 @@ public class FabriquerBatiment : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Fait pivoter le bâtiment en cours de placement de 90 degrés et ajuste les dimensions des cases occupées.
     /// </summary>
-    /// <param name="contexte"></param>
+    /// <param name="contexte">Contexte de l'action de rotation du bâtiment.</param>
     public void TournerBatiment(InputAction.CallbackContext contexte)
     {
         if (batimentEnPlacement == null)
@@ -276,9 +276,9 @@ public class FabriquerBatiment : MonoBehaviour
     #region Bâtiment unique
 
     /// <summary>
-    /// 
+    /// Réinitialise l'état de construction lorsqu'un bâtiment unique est détruit.
     /// </summary>
-    /// <param name="batiment"></param>
+    /// <param name="batiment">Bâtiment unique qui vient d'être détruit.</param>
     private void SurUniqueDetruit(Batiment batiment)
     {
         batimentUniqueConstruit = false;
