@@ -31,6 +31,9 @@ public class FabriquerBatiment : MonoBehaviour
     [SerializeField, Tooltip("Gestionnaire des routes.")]
     private FabriquerRoute fabriquerRoute;
 
+    [SerializeField, Tooltip("")] 
+    private GestionnaireSons gestionnaireSons;
+
     private DonneesBatiments donneesBatiment;
 
     private GameObject batimentEnPlacement;
@@ -189,6 +192,7 @@ public class FabriquerBatiment : MonoBehaviour
                 batimentEnPlacement.GetComponent<Batiment>().Detruit += SurUniqueDetruit;
 
             batimentEnPlacement.GetComponent<Batiment>().Placer();
+            gestionnaireSons.JouerSonPlacement();
             batimentEnPlacement = null;
             menuConstruction.DeselectionnerBouton();
             menuConstruction.MasquerGrille();

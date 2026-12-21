@@ -41,6 +41,9 @@ public class FabriquerRoute : MonoBehaviour
     [SerializeField, Tooltip("Texte du panneau de confirmation qui affiche le coût.")]
     private TextMeshProUGUI texteCout;
 
+    [SerializeField, Tooltip("")]
+    private GestionnaireSons gestionnaireSons;
+
     private GestionnaireJeu gestionnaireJeu;
 
     private bool modeRouteActif = false;
@@ -516,7 +519,7 @@ public class FabriquerRoute : MonoBehaviour
 
         ReinitialiserTrace();
 
-        Debug.Log("Construction des routes confirmée.");
+        gestionnaireSons.JouerSonPlacement();
     }
 
     /// <summary>
