@@ -12,6 +12,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NiveauBatiment", menuName = "Scriptable Objects/NiveauBatiment")]
 public class NiveauBatiment : ScriptableObject
 {
+    [field: Header("Informations du niveau.")]
     [field: SerializeField, Tooltip("Coût en argent pour atteindre ce niveau.")]
     public int CoutAmelioration { get; private set; }
 
