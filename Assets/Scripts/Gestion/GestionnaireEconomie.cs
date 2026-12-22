@@ -14,11 +14,6 @@ public class GestionnaireEconomie : MonoBehaviour
     /// </summary>
     public event Action<int> RevenuModifie;
 
-    /// <summary>
-    /// Déclenché lorsqu'un cycle de revenus est terminé.
-    /// </summary>
-    public event Action<int> CycleTermine;
-
     #endregion
 
     #region Paramètres
@@ -32,9 +27,6 @@ public class GestionnaireEconomie : MonoBehaviour
 
     // Gestionnaires
     private GestionnaireJeu gestionnaireJeu;
-
-    // État de la partie
-    private bool partieEnCours;
 
     #endregion
 
@@ -86,7 +78,6 @@ public class GestionnaireEconomie : MonoBehaviour
         gestionnaireJeu = GestionnaireJeu.Instance;
         gestionnaireJeu.PopulationModifie += SurPopulationModifiee;
 
-        partieEnCours = true;
         StartCoroutine(CycleRevenus());
     }
 
@@ -116,7 +107,7 @@ public class GestionnaireEconomie : MonoBehaviour
     /// <returns>Une attente correspondant à la durée de chaque cycle.</returns>
     private IEnumerator CycleRevenus()
     {
-        while (partieEnCours)
+        while (true)
         {
             yield return new WaitForSeconds(dureeCycle);
 
@@ -126,17 +117,7 @@ public class GestionnaireEconomie : MonoBehaviour
                 gestionnaireJeu.Gagner(montant);
             else
                 gestionnaireJeu.Depenser(-montant);
-
-            CycleTermine?.Invoke(montant);
         }
-    }
-
-    /// <summary>
-    /// Arrête l'exécution des cycles de revenus.
-    /// </summary>
-    public void ArreterCycles()
-    {
-        partieEnCours = false;
     }
 
     #endregion

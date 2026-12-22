@@ -14,11 +14,6 @@ public class Batiment : MonoBehaviour
     #region Événements
 
     /// <summary>
-    /// Déclenché lorsque le bâtiment change de niveau.
-    /// </summary>
-    public event Action<Batiment> NiveauModifie;
-
-    /// <summary>
     /// Déclenché lorsque le bâtiment est détruit.
     /// </summary>
     public event Action<Batiment> Detruit;
@@ -266,8 +261,6 @@ public class Batiment : MonoBehaviour
         Niveau++;
         NiveauVise = null;
         AmeliorationDemandee = false;
-
-        NiveauModifie?.Invoke(this);
     }
 
     #endregion
