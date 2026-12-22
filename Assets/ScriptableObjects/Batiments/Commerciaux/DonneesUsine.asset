@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8acafc8cf73b1b6469ea1651e665f8e3, type: 3}
+  m_Name: DonneesUsine
+  m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
+  <Nom>k__BackingField: Usine
+  <Cout>k__BackingField: 1500
+  <RevenuParCycle>k__BackingField: 275
+  <NouveauxHabitants>k__BackingField: 0
+  <EstUnique>k__BackingField: 0
+  <Prefab>k__BackingField: {fileID: 5303159617024252847, guid: 0e1947dda5720e042a15494985733ab4, type: 3}
+  <Ameliorations>k__BackingField: []

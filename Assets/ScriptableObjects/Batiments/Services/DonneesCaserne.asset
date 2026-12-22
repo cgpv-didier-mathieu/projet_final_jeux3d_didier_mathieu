@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8acafc8cf73b1b6469ea1651e665f8e3, type: 3}
+  m_Name: DonneesCaserne
+  m_EditorClassIdentifier: Assembly-CSharp::DonneesBatiments
+  <Nom>k__BackingField: Caserne
+  <Cout>k__BackingField: 800
+  <RevenuParCycle>k__BackingField: 100
+  <NouveauxHabitants>k__BackingField: 0
+  <EstUnique>k__BackingField: 0
+  <Prefab>k__BackingField: {fileID: 2703043012197707953, guid: 36406f4e1022de444ba6ee869e5067c4, type: 3}
+  <Ameliorations>k__BackingField: []
