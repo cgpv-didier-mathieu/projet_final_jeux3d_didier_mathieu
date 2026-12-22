@@ -2035,29 +2035,32 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<size=130%><b><color=#FFB703>OBJECTIF</color></b></size>\r\nB\xE2tis une
     ville prosp\xE8re. Construis, g\xE8re ton argent et fais grandir ta ville.\r\n\r\n<size=130%><b><color=#FFB703>CONTR\xD4LES</color></b></size>\r\n<b>Clic
-    gauche</b> : choisir un b\xE2timent dans le menu, le placer, ou s\xE9lectionner
-    un b\xE2timent d\xE9j\xE0 construit\r\n<b>Clic gauche maintenu</b> : tracer une
-    route (rel\xE2che pour terminer)\r\n<b>Clic droit</b> : annuler le placement
-    en cours\r\n<b>[Souris / clavier / molette]</b> : [d\xE9placer et zoomer la cam\xE9ra]\r\n<b>[Bouton
-    d\xE9molition]</b> : activer la d\xE9molition, puis cliquer sur un b\xE2timent
-    ou une route\r\n\r\n<size=130%><b><color=#FFB703>CONSTRUIRE</color></b></size>\r\n1.
-    Choisis un b\xE2timent ou une route dans le menu de construction.\r\n2. D\xE9place
-    la souris : la grille s'affiche et le b\xE2timent suit.\r\n3. Clique pour le
-    placer. Il doit \xEAtre sur une case libre, dans les limites de la carte, et
-    tu dois avoir assez d'argent.\r\n4. Pour les routes, un panneau de confirmation
-    affiche le co\xFBt total. Confirme ou annule.\r\n\r\n<size=130%><b><color=#FFB703>LES
+    gauche</b> : choisir un b\xE2timent dans le menu, le placer ou s\xE9lectionner
+    une maison d\xE9j\xE0 construite\r\n<b>Clic gauche maintenu</b> : tracer une
+    route (rel\xE2che pour terminer)\r\n<b>Clic droit</b> : annuler un placement
+    ou un trac\xE9, ou quitter la d\xE9molition\r\n<b>WASD</b> : d\xE9placer la cam\xE9ra\r\n<b>Q
+    / E</b> : faire pivoter la cam\xE9ra\r\n<b>Z / X</b> : incliner la cam\xE9ra\r\n<b>Molette</b>
+    : zoomer et d\xE9zoomer\r\n<b>R</b> : tourner le b\xE2timent pendant le placement\r\n<b>H</b>
+    : afficher ou masquer l'aide pendant la partie\r\n<b>Bouton D\xE9truire</b> :
+    activer la d\xE9molition, cliquer sur un b\xE2timent ou une route, puis confirmer\r\n\r\n<size=130%><b><color=#FFB703>CONSTRUIRE</color></b></size>\r\n1.
+    Choisis un b\xE2timent ou une route dans le menu de construction.\r\n2. Pour
+    un b\xE2timent, d\xE9place la souris : la grille s'affiche et le b\xE2timent
+    suit. Il devient rouge si l'emplacement est invalide.\r\n3. Clique pour le placer.
+    Il doit \xEAtre sur un emplacement libre, dans les limites de la carte, et tu
+    dois avoir assez d'argent.\r\n4. Pour une route, maintiens le clic et trace son
+    chemin. Un panneau affiche le co\xFBt total : confirme ou annule.\r\n\r\n<size=130%><b><color=#FFB703>LES
     B\xC2TIMENTS</color></b></size>\r\n<b>R\xE9sidentiels</b> (maisons) : ils logent
-    les habitants de ta ville. Plus il y a d'habitants, plus tu collectes d'imp\xF4ts.\r\n\r\n<b>Commerciaux</b>
-    : les commerces vendent aux habitants et rapportent des revenus.\r\n\r\n<b>Services</b>
-    : ils co\xFBtent de l'argent \xE0 construire, mais rendent la ville plus agr\xE9able
-    et plus attirante pour les habitants.\r\n\r\n<b>[Usines]</b> : elles cr\xE9ent
-    des emplois et produisent un gros revenu, mais elles co\xFBtent cher.\r\n\r\n<b>Routes</b>
-    : elles sont juste l\xE0 pour l'esth\xE9tique pour l'instant...\r\n\r\n<size=130%><b><color=#FFB703>\xC9CONOMIE</color></b></size>\r\nTon
-    argent est affich\xE9 en haut de l'\xE9cran. Chaque construction co\xFBte de
-    l'argent. Les <b>imp\xF4ts</b> et les <b>revenus</b> des b\xE2timents remplissent
-    ta caisse \xE0 intervalles r\xE9guliers. D\xE9pense avec strat\xE9gie !\r\n<b>Am\xE9liorations</b>
-    : s\xE9lectionne un b\xE2timent pour voir ses informations et l'am\xE9liorer
-    contre de l'argent."
+    les habitants. Plus il y a d'habitants, plus tu collectes d'imp\xF4ts.\r\n\r\n<b>Commerciaux</b>
+    (\xE9picerie, magasin, usine) : ils rapportent des revenus. L'usine co\xFBte
+    le plus cher, mais rapporte le plus.\r\n\r\n<b>Services</b> (caserne, \xE9cole,
+    h\xF4tel de ville) : ils rapportent aussi des revenus. Tu ne peux construire
+    qu'un seul h\xF4tel de ville.\r\n\r\n<b>Routes</b> : elles d\xE9corent ta ville.
+    Tu ne peux pas construire de b\xE2timent par-dessus.\r\n\r\n<size=130%><b><color=#FFB703>\xC9CONOMIE</color></b></size>\r\nTu
+    commences avec 2 000 $. Les <b>imp\xF4ts</b> et les <b>revenus</b> des b\xE2timents
+    remplissent ta caisse toutes les 6 secondes. L'imp\xF4t est de 2 $ par habitant
+    au d\xE9part : r\xE8gle-le de 0 $ \xE0 10 $ avec le curseur.\r\n\r\n<size=130%><b><color=#FFB703>AM\xC9LIORATIONS</color></b></size>\r\nClique
+    sur une maison pour voir le co\xFBt de son am\xE9lioration (jusqu'au niveau 3).
+    Pendant les travaux, elle ne rapporte pas son revenu."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

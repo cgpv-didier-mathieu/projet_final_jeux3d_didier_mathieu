@@ -2,7 +2,6 @@
 // SOURCE : Code entièrement généré par : Anthropic. (2026). Claude (version Sonnet 5.5, 19 décembre 2026) [Modèle massif de langage]. 
 // Lien : https://claude.ai
 // Date    : 2026-12-19
-// Modifications : aucune
 // Utilisation dans mon projet : Placement des routes.
 // ============================================================
 

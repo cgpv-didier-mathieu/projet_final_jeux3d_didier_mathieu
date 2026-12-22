@@ -853,9 +853,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b7a91d9057e9464093a3070155250ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GestionnaireJeu
+  argentDepart: 2000
   <Controles>k__BackingField: {fileID: 75744363}
   <CameraPrincipale>k__BackingField: {fileID: 1278546494}
-  argentDepart: 2000
 --- !u!114 &75744373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3482,11 +3482,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e619d66a73adc2c4b8862942bc3d9604, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FabriquerBatiment
-  menuConstruction: {fileID: 282732439}
-  grille: {fileID: 940472343}
-  economie: {fileID: 1488416470}
   fabriquerRoute: {fileID: 274456931}
   gestionnaireSons: {fileID: 1764182464}
+  menuConstruction: {fileID: 282732439}
+  grille: {fileID: 940472343}
 --- !u!1 &274548457
 GameObject:
   m_ObjectHideFlags: 0
@@ -7976,9 +7975,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Clic gauche : placer\nClic droit : annuler\nWASD : d\xE9placer la cam\xE9ra\nMolette
-    : zoom\nE/Q : Pivoter la cam\xE9ra\nZ/X : Incliner la cam\xE9ra\nH : Afficher/Cacher
-    ce menu\nR : Tourner b\xE2timent"
+  m_text: "Clic gauche : placer / am\xE9liorer une maison\nClic gauche maintenu :
+    tracer une route\nClic droit : annuler / quitter la d\xE9molition\nBouton D\xE9truire
+    : d\xE9molir\nWASD : d\xE9placer la cam\xE9ra\nQ/E : pivoter la cam\xE9ra\nZ/X
+    : incliner la cam\xE9ra\nMolette : zoomer / d\xE9zoomer\nR : tourner le b\xE2timent\nH
+    : afficher / masquer l'aide"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
